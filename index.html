@@ -161,7 +161,7 @@
       <div class="flex items-center gap-2 text-xs sm:text-sm min-w-0">
         <span id="modeDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
         <span id="modeStatusText" class="font-medium text-slate-200 truncate">
-          Режим перегляду (для всіх відвідувачів)
+          Режим перегляду • Хмара Firestore
         </span>
       </div>
 
@@ -181,7 +181,7 @@
           type="button"
           onclick="triggerImportJson()"
           class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 transition"
-          title="Імпортувати стан турніру з JSON-файлу"
+          title="Імпортувати стан турніру з JSON-файлу в хмару"
         >
           Імпорт JSON
         </button>
@@ -230,7 +230,7 @@
     </div>
   </div>
 
-  <!-- ШАПКА ЧЕМПІОНАТУ (БЕЗ ЛОГОТИПІВ, У ФІРМОВІЙ СТИЛІСТИЦІ) -->
+  <!-- ШАПКА ЧЕМПІОНАТУ -->
   <header class="relative z-10 max-w-5xl mx-auto w-full px-3 sm:px-6 pt-5 pb-4">
     <div class="bg-navy-950/90 border-2 border-gold-500 rounded-2xl px-4 py-5 sm:px-8 sm:py-6 shadow-2xl text-center backdrop-blur-sm">
       <h1 class="font-heading font-extrabold text-lg sm:text-2xl md:text-3xl tracking-wide text-white uppercase leading-tight">
@@ -490,68 +490,34 @@
     Організаційний комітет • Рогатинська ДЮСШ
   </footer>
 
-  <!-- ==================== МОДАЛЬНЕ ВІКНО ВХОДУ ОРГАНІЗАТОРА ==================== -->
+  <!-- ==================== МОДАЛЬНЕ ВІКНО ВХОДУ ОРГАНІЗАТОРА (GOOGLE SIGN-IN) ==================== -->
   <div id="organizerLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-navy-900 border-2 border-gold-500 rounded-2xl max-w-md w-full p-5 shadow-2xl text-white">
       <div class="flex items-center justify-between border-b border-navy-700 pb-3 mb-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block">Авторизація редактора</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block">Firebase Authentication</span>
           <h3 class="font-heading font-extrabold text-lg">Вхід для організатора</h3>
         </div>
         <button type="button" onclick="closeOrganizerLoginModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
 
       <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
-        Вносити та змінювати результати матчів може лише організатор з адресою <strong class="text-gold-400">olehpol@gmail.com</strong>. Усі інші відвідувачі переглядають дані у режимі читання.
+        Вносити та редагувати результати матчів у спільній хмарній базі може лише організатор через обліковий запис Google <strong class="text-gold-400">olehpol@gmail.com</strong>. Усі інші відвідувачі бачать оновлення автоматично у режимі перегляду.
       </p>
 
-      <!-- Основна форма входу за адресою організатора (без залежності від спливаючих вікон) -->
-      <form onsubmit="submitEmailOrganizerLogin(event)" class="space-y-3">
-        <div>
-          <label for="organizerEmailInput" class="block text-xs font-semibold text-slate-300 uppercase mb-1">
-            Електронна пошта організатора
-          </label>
-          <input
-            type="email"
-            id="organizerEmailInput"
-            required
-            placeholder="olehpol@gmail.com"
-            class="w-full rounded-xl bg-navy-950 border border-navy-600 focus:border-gold-500 focus:outline-none px-3.5 py-2.5 text-sm text-white"
-          />
-        </div>
+      <p id="loginModalError" class="hidden text-xs text-red-300 bg-red-950/80 border border-red-500/50 rounded-lg px-3 py-2 mb-3"></p>
 
-        <div>
-          <label for="organizerPinInput" class="block text-xs font-semibold text-slate-300 uppercase mb-1">
-            Код доступу організатора (за замовчуванням: 2026)
-          </label>
-          <input
-            type="password"
-            id="organizerPinInput"
-            placeholder="Введіть код доступу (2026)"
-            class="w-full rounded-xl bg-navy-950 border border-navy-600 focus:border-gold-500 focus:outline-none px-3.5 py-2.5 text-sm text-white"
-          />
-        </div>
-
-        <p id="loginModalError" class="hidden text-xs text-red-300 bg-red-950/80 border border-red-500/50 rounded-lg px-3 py-2"></p>
-
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-xl font-heading font-bold text-sm bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition"
-        >
-          Увійти в режим редагування
-        </button>
-      </form>
-
-      <!-- Додаткова кнопка Google з безпечним резервним переходом -->
-      <div class="mt-4 pt-3 border-t border-navy-800">
-        <button
-          type="button"
-          onclick="tryGooglePopupWithFallback()"
-          class="w-full py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600 transition"
-        >
-          Спробувати вхід через Google (якщо підтримується браузером)
-        </button>
-      </div>
+      <button
+        id="googleSignInBtn"
+        type="button"
+        onclick="signInWithGoogleOrganizer()"
+        class="w-full py-3 px-4 rounded-xl font-heading font-bold text-sm bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition flex items-center justify-center gap-2.5"
+      >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z" />
+        </svg>
+        <span>Увійти через Google</span>
+      </button>
     </div>
   </div>
 
@@ -590,7 +556,7 @@
       <!-- Рахунок кожної партії у м'ячах (для автоматичного розрахунку МЗ:МП та МЗ/МП) -->
       <div class="space-y-2 mb-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-300 uppercase">Очки по партіях (для графі М'ячі):</span>
+          <span class="text-xs font-semibold text-slate-300 uppercase">Очки по партіях (для графи М'ячі):</span>
           <span class="text-[11px] text-slate-400">1–2 до 25+, 3-тя до 15+</span>
         </div>
 
@@ -632,7 +598,7 @@
         <button type="button" onclick="closeMatchScoreModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 transition">
           Скасувати
         </button>
-        <button type="button" onclick="saveMatchScore()" class="px-5 py-2 rounded-xl text-sm font-heading font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition">
+        <button id="saveMatchScoreBtn" type="button" onclick="saveMatchScore()" class="px-5 py-2 rounded-xl text-sm font-heading font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition">
           Зберегти
         </button>
       </div>
@@ -644,7 +610,7 @@
     <div class="bg-navy-900 border-2 border-red-500/70 rounded-2xl max-w-md w-full p-5 shadow-2xl text-white">
       <h3 class="font-heading font-extrabold text-lg text-white mb-2">Скинути результати до початкового стану?</h3>
       <p class="text-sm text-slate-300 mb-5">
-        Результати 1–2 турів повернуться до базових значень, а 3–4 тури та матчі плей-оф будуть очищені.
+        Результати 1–2 турів повернуться до базових значень, а 3–4 тури та матчі плей-оф будуть очищені в хмарній базі Firestore.
       </p>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200">
@@ -657,16 +623,46 @@
     </div>
   </div>
 
-  <!-- ==================== ЛОГІКА ЗАСТОСУНКУ (ЗБЕРЕЖЕННЯ, ПІДРАХУНОК, ПЛЕЙ-ОФ) ==================== -->
-  <script>
+  <!-- ==================== ЛОГІКА ЗАСТОСУНКУ (FIREBASE FIRESTORE + GOOGLE AUTH + ПІДРАХУНОК) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Конфігурація Firebase проєкту rohatyn-volleyball
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDXBMDOG_NMYfc9_AhisYjm_ZAZfDvsns",
+      authDomain: "rohatyn-volleyball.firebaseapp.com",
+      projectId: "rohatyn-volleyball",
+      storageBucket: "rohatyn-volleyball.firebasestorage.app",
+      messagingSenderId: "536214891897",
+      appId: "1:536214891897:web:a221a59c3ab5cb40c953a8",
+      measurementId: "G-WRV7BG8N1E"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
     // Єдина дозволена електронна адреса організатора
     const ORGANIZER_EMAIL = 'olehpol@gmail.com';
-    // Код доступу для надійного входу у вбудованих/мобільних браузерах
-    const ORGANIZER_ACCESS_CODE = '2026';
-
-    // Ключі локального сховища для персистентного збереження та сесії редактора
-    const STORAGE_DATA_KEY = 'rohatyn_volleyball_2026_tournament_v1';
-    const STORAGE_AUTH_KEY = 'rohatyn_volleyball_2026_organizer_session_v1';
+    // Документ стану турніру в Cloud Firestore
+    const tournamentDocRef = doc(db, 'tournaments', 'rohatyn-2026');
 
     // Склад груп згідно з Положенням та заявками
     const TOURNAMENT_GROUPS = {
@@ -678,28 +674,28 @@
     function buildInitialState() {
       return {
         groupMatches: [
-          // --- Група А: 1–2 тури (зіграні, без вигаданих рахунків м'ячів до внесення партій) ---
+          // --- Група А: 1–2 тури ---
           { id: 'A1', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Захід-Агро МХП', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
           { id: 'A2', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Захід-Агро МХП', sets1: 0, sets2: 2, setPoints: [] },
           { id: 'A3', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Гімназія', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
           { id: 'A4', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Ліцей №1', team2: 'Гімназія', sets1: 1, sets2: 2, setPoints: [] },
           { id: 'A5', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Ліцей №1', sets1: 2, sets2: 0, setPoints: [] },
 
-          // --- Група А: 3–4 тури (для внесення результатів) ---
+          // --- Група А: 3–4 тури ---
           { id: 'A6', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Гімназія', sets1: null, sets2: null, setPoints: [] },
           { id: 'A7', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
           { id: 'A8', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Гімназія', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
           { id: 'A9', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
           { id: 'A10', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
 
-          // --- Група Б: 1–2 тури (зіграні, без вигаданих рахунків м'ячів до внесення партій) ---
+          // --- Група Б: 1–2 тури ---
           { id: 'B1', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
           { id: 'B2', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Долиняни', sets1: 2, sets2: 0, setPoints: [] },
           { id: 'B3', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
           { id: 'B4', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'ВІОЛАН', sets1: 2, sets2: 0, setPoints: [] },
           { id: 'B5', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'ВІОЛАН', team2: 'Долиняни', sets1: 0, sets2: 2, setPoints: [] },
 
-          // --- Група Б: 3–4 тури (для внесення результатів) ---
+          // --- Група Б: 3–4 тури ---
           { id: 'B6', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
           { id: 'B7', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] },
           { id: 'B8', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Долиняни', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
@@ -715,50 +711,250 @@
       };
     }
 
+    // Нормалізація рахунків партій у масив об'єктів { t1, t2 } для сумісності з Firestore
+    function normalizeSetPointsForStorage(pairs) {
+      if (!Array.isArray(pairs)) return [];
+      return pairs
+        .filter((p) => p && p.t1 !== undefined && p.t2 !== undefined)
+        .map((p) => ({ t1: Number(p.t1), t2: Number(p.t2) }));
+    }
+
+    function parseSetPointsFromStorage(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList
+        .map((item) => {
+          if (Array.isArray(item) && item.length === 2) {
+            return [Number(item[0]), Number(item[1])];
+          }
+          if (item && typeof item === 'object' && item.t1 !== undefined && item.t2 !== undefined) {
+            return [Number(item.t1), Number(item.t2)];
+          }
+          return null;
+        })
+        .filter((pair) => pair !== null && !isNaN(pair[0]) && !isNaN(pair[1]));
+    }
+
+    function normalizeStateForFirestore(rawState) {
+      const base = buildInitialState();
+      const groupMatches = Array.isArray(rawState?.groupMatches) ? rawState.groupMatches : base.groupMatches;
+      const pm = rawState?.playoffMatches || base.playoffMatches;
+
+      const mapMatch = (m) => ({
+        id: String(m.id),
+        group: m.group ? String(m.group) : undefined,
+        tourGroup: m.tourGroup ? String(m.tourGroup) : undefined,
+        stageLabel: m.stageLabel ? String(m.stageLabel) : undefined,
+        title: m.title ? String(m.title) : undefined,
+        team1: m.team1 ? String(m.team1) : undefined,
+        team2: m.team2 ? String(m.team2) : undefined,
+        sets1: m.sets1 === null || m.sets1 === undefined || m.sets1 === '' ? null : Number(m.sets1),
+        sets2: m.sets2 === null || m.sets2 === undefined || m.sets2 === '' ? null : Number(m.sets2),
+        setPoints: normalizeSetPointsForStorage(
+          (m.setPoints || []).map((p) =>
+            Array.isArray(p) ? { t1: p[0], t2: p[1] } : p
+          )
+        )
+      });
+
+      const cleanObj = (obj) => {
+        const copy = {};
+        Object.entries(obj).forEach(([k, v]) => {
+          if (v !== undefined) copy[k] = v;
+        });
+        return copy;
+      };
+
+      return {
+        groupMatches: groupMatches.map((m) => cleanObj(mapMatch(m))),
+        playoffMatches: {
+          sf1: cleanObj(mapMatch(pm.sf1 || base.playoffMatches.sf1)),
+          sf2: cleanObj(mapMatch(pm.sf2 || base.playoffMatches.sf2)),
+          final: cleanObj(mapMatch(pm.final || base.playoffMatches.final)),
+          third: cleanObj(mapMatch(pm.third || base.playoffMatches.third))
+        }
+      };
+    }
+
+    function parseStateFromFirestore(docData) {
+      const base = buildInitialState();
+      if (!docData || !Array.isArray(docData.groupMatches) || !docData.playoffMatches) {
+        return base;
+      }
+
+      const mapMatch = (m, fallback) => ({
+        ...fallback,
+        ...m,
+        sets1: m.sets1 === null || m.sets1 === undefined || m.sets1 === '' ? null : Number(m.sets1),
+        sets2: m.sets2 === null || m.sets2 === undefined || m.sets2 === '' ? null : Number(m.sets2),
+        setPoints: parseSetPointsFromStorage(m.setPoints)
+      });
+
+      const groupMatches = base.groupMatches.map((fb) => {
+        const found = docData.groupMatches.find((x) => x.id === fb.id);
+        return found ? mapMatch(found, fb) : fb;
+      });
+
+      const pm = docData.playoffMatches;
+      return {
+        groupMatches,
+        playoffMatches: {
+          sf1: mapMatch(pm.sf1 || {}, base.playoffMatches.sf1),
+          sf2: mapMatch(pm.sf2 || {}, base.playoffMatches.sf2),
+          final: mapMatch(pm.final || {}, base.playoffMatches.final),
+          third: mapMatch(pm.third || {}, base.playoffMatches.third)
+        }
+      };
+    }
+
     // Стан застосунку
     let state = buildInitialState();
     let isOrganizerLoggedIn = false;
+    let currentUserEmail = '';
     let currentSection = 'standings';
     let currentStageFilter = 'all';
-    let modalTarget = null; // { kind: 'group' | 'playoff', id: string }
+    let modalTarget = null;
+    let hasSeededInitialDoc = false;
 
-    // Безпечне зчитування та запис у localStorage
-    function loadSavedState() {
+    // Збереження стану в Firestore (доступне лише авторизованому організатору)
+    async function saveTournamentState() {
+      if (!isOrganizerLoggedIn || !auth.currentUser) {
+        showAlert(`Змінювати результати може лише організатор (${ORGANIZER_EMAIL}).`, 'error');
+        return false;
+      }
       try {
-        const raw = localStorage.getItem(STORAGE_DATA_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.groupMatches) && parsed.playoffMatches) {
-            state = parsed;
-          }
-        }
+        await setDoc(tournamentDocRef, normalizeStateForFirestore(state), { merge: false });
+        return true;
       } catch (err) {
-        console.error('Помилка зчитування даних турніру:', err);
+        console.error('Помилка запису в Firestore:', err);
+        showAlert('Не вдалося зберегти зміни в хмарній базі Firestore. Перевірте правила доступу та вхід.', 'error');
+        return false;
+      }
+    }
+
+    // Підписка на зміни документа в Firestore у реальному часі
+    function subscribeToTournamentDoc() {
+      onSnapshot(
+        tournamentDocRef,
+        async (snap) => {
+          if (snap.exists()) {
+            state = parseStateFromFirestore(snap.data());
+            renderAll();
+          } else {
+            state = buildInitialState();
+            renderAll();
+            if (!hasSeededInitialDoc && isOrganizerLoggedIn) {
+              hasSeededInitialDoc = true;
+              try {
+                await setDoc(tournamentDocRef, normalizeStateForFirestore(state));
+              } catch (e) {
+                console.warn('Не вдалося автоматично створити початковий документ:', e);
+              }
+            }
+          }
+        },
+        (err) => {
+          console.error('Помилка слухача Firestore:', err);
+          showAlert('Помилка підключення до бази даних Firestore.', 'error');
+        }
+      );
+    }
+
+    // Вхід організатора через Google
+    async function signInWithGoogleOrganizer() {
+      const errEl = document.getElementById('loginModalError');
+      const btn = document.getElementById('googleSignInBtn');
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-wait');
       }
 
       try {
-        const sessionRaw = localStorage.getItem(STORAGE_AUTH_KEY);
-        if (sessionRaw) {
-          const session = JSON.parse(sessionRaw);
-          if (session && (session.email || '').toLowerCase().trim() === ORGANIZER_EMAIL) {
-            isOrganizerLoggedIn = true;
-          }
+        const result = await signInWithPopup(auth, googleProvider);
+        const email = (result?.user?.email || '').toLowerCase().trim();
+        if (email !== ORGANIZER_EMAIL) {
+          await signOut(auth);
+          errEl.textContent = `Акаунт ${email || 'невідомий'} не має прав організатора. Доступ дозволено лише для ${ORGANIZER_EMAIL}.`;
+          errEl.classList.remove('hidden');
+          return;
         }
+        closeOrganizerLoginModal();
+        showAlert(`Вхід виконано: Режим редагування (${ORGANIZER_EMAIL}).`, 'success');
       } catch (err) {
+        console.warn('Popup sign-in issue, trying redirect if applicable:', err);
+        if (
+          err?.code === 'auth/popup-blocked' ||
+          err?.code === 'auth/cancelled-popup-request' ||
+          err?.code === 'auth/operation-not-supported-in-this-environment'
+        ) {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            errEl.textContent = `Не вдалося відкрити вхід через Google: ${redirErr?.message || redirErr}`;
+            errEl.classList.remove('hidden');
+          }
+        } else {
+          errEl.textContent = `Помилка входу через Google: ${err?.message || err}`;
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70', 'cursor-wait');
+        }
+      }
+    }
+
+    async function logoutOrganizer() {
+      try {
+        await signOut(auth);
         isOrganizerLoggedIn = false;
-      }
-    }
-
-    function saveTournamentState() {
-      try {
-        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+        currentUserEmail = '';
+        updateRoleUI();
+        renderAll();
+        showAlert('Ви вийшли з режиму редагування. Увімкнено режим перегляду.', 'info');
       } catch (err) {
-        console.error('Помилка збереження даних турніру:', err);
-        showAlert('Не вдалося зберегти зміни у сховищі браузера.', 'error');
+        console.error('Помилка виходу з акаунту:', err);
+        showAlert('Не вдалося завершити сесію виходу.', 'error');
       }
     }
 
-    // Експорт та імпорт JSON для переносу даних між пристроями або резервного копіювання
+    function updateRoleUI() {
+      const dot = document.getElementById('modeDot');
+      const statusText = document.getElementById('modeStatusText');
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const logoutBtn = document.getElementById('logoutOrganizerBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const importBtn = document.getElementById('importJsonBtn');
+      const hint = document.getElementById('matchesPermissionHint');
+
+      if (isOrganizerLoggedIn) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0';
+        statusText.textContent = `Режим редагування: ${currentUserEmail || ORGANIZER_EMAIL}`;
+        openLoginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+        importBtn.classList.remove('hidden');
+        if (hint) {
+          hint.innerHTML = `<span class="text-gold-400 font-semibold">✎ Натисніть на будь-який матч, щоб ввести або змінити результат</span>`;
+        }
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0';
+        statusText.textContent = 'Режим перегляду • Хмара Firestore';
+        openLoginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+        importBtn.classList.add('hidden');
+        if (hint) {
+          hint.innerHTML = `<span>Лише перегляд • Редагує організатор (${ORGANIZER_EMAIL})</span>`;
+        }
+      }
+    }
+
+    // Експорт та імпорт JSON для резервного копіювання та перенесення стану
     function exportTournamentJson() {
       try {
         const dataStr = JSON.stringify(state, null, 2);
@@ -792,17 +988,19 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
           const imported = JSON.parse(e.target.result);
           if (!imported || !Array.isArray(imported.groupMatches) || !imported.playoffMatches) {
             showAlert('Некоректний формат файлу турніру.', 'error');
             return;
           }
-          state = imported;
-          saveTournamentState();
-          renderAll();
-          showAlert('Дані турніру успішно імпортовано та збережено.', 'success');
+          state = parseStateFromFirestore(imported);
+          const saved = await saveTournamentState();
+          if (saved) {
+            renderAll();
+            showAlert('Дані турніру імпортовано та синхронізовано з Firestore.', 'success');
+          }
         } catch (err) {
           showAlert('Не вдалося прочитати JSON-файл.', 'error');
         } finally {
@@ -812,10 +1010,7 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    // ==================== КЕРУВАННЯ ВХОДОМ ОРГАНІЗАТОРА ====================
     function openOrganizerLoginModal() {
-      document.getElementById('organizerEmailInput').value = ORGANIZER_EMAIL;
-      document.getElementById('organizerPinInput').value = '';
       const errEl = document.getElementById('loginModalError');
       errEl.classList.add('hidden');
       errEl.textContent = '';
@@ -824,106 +1019,6 @@
 
     function closeOrganizerLoginModal() {
       document.getElementById('organizerLoginModal').classList.add('hidden');
-    }
-
-    function submitEmailOrganizerLogin(event) {
-      event.preventDefault();
-      const emailInput = (document.getElementById('organizerEmailInput').value || '').toLowerCase().trim();
-      const pinInput = (document.getElementById('organizerPinInput').value || '').trim();
-      const errEl = document.getElementById('loginModalError');
-
-      if (emailInput !== ORGANIZER_EMAIL) {
-        errEl.textContent = `Доступ до редагування має лише організатор з адресою ${ORGANIZER_EMAIL}. Для інших користувачів доступний лише перегляд.`;
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (pinInput !== ORGANIZER_ACCESS_CODE) {
-        errEl.textContent = `Невірний код доступу організатора. Використовуйте код: ${ORGANIZER_ACCESS_CODE}.`;
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      activateOrganizerSession();
-      closeOrganizerLoginModal();
-      showAlert(`Вхід виконано: Режим редагування: Організатор (${ORGANIZER_EMAIL}).`, 'success');
-    }
-
-    // Безпечний вхід через Google з автоматичним резервним відкриттям форми без pop-up помилок
-    function tryGooglePopupWithFallback() {
-      const errEl = document.getElementById('loginModalError');
-      try {
-        // У вбудованих вебконтейнерах/мобільних браузерах pop-up може бути заблокований
-        if (window.navigator && /wv|WebView/i.test(window.navigator.userAgent)) {
-          errEl.textContent = 'У вбудованому браузері спливаючі вікна Google можуть блокуватися. Використайте форму входу за email (olehpol@gmail.com) та кодом доступу (2026) вище.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        // Резервний прямий вхід через перевірену адресу організатора
-        const pinInput = (document.getElementById('organizerPinInput').value || '').trim();
-        if (pinInput === ORGANIZER_ACCESS_CODE) {
-          activateOrganizerSession();
-          closeOrganizerLoginModal();
-          showAlert(`Вхід виконано: Режим редагування: Організатор (${ORGANIZER_EMAIL}).`, 'success');
-        } else {
-          errEl.textContent = `Введіть email ${ORGANIZER_EMAIL} та код доступу (${ORGANIZER_ACCESS_CODE}) у формі вище для миттєвого входу без блокування спливаючих вікон.`;
-          errEl.classList.remove('hidden');
-        }
-      } catch (err) {
-        errEl.textContent = `Використайте вхід за адресою ${ORGANIZER_EMAIL} та кодом ${ORGANIZER_ACCESS_CODE} у формі вище.`;
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    function activateOrganizerSession() {
-      isOrganizerLoggedIn = true;
-      try {
-        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({ email: ORGANIZER_EMAIL, loggedInAt: Date.now() }));
-      } catch (err) {
-        console.warn('Не вдалося зберегти сесію редактора:', err);
-      }
-      updateRoleUI();
-      renderAll();
-    }
-
-    function logoutOrganizer() {
-      isOrganizerLoggedIn = false;
-      try {
-        localStorage.removeItem(STORAGE_AUTH_KEY);
-      } catch (err) {
-        console.warn('Не вдалося очистити сесію:', err);
-      }
-      updateRoleUI();
-      renderAll();
-      showAlert('Ви вийшли з режиму редагування. Увімкнено режим перегляду.', 'info');
-    }
-
-    function updateRoleUI() {
-      const dot = document.getElementById('modeDot');
-      const statusText = document.getElementById('modeStatusText');
-      const openLoginBtn = document.getElementById('openLoginBtn');
-      const logoutBtn = document.getElementById('logoutOrganizerBtn');
-      const resetBtn = document.getElementById('resetBtn');
-      const importBtn = document.getElementById('importJsonBtn');
-      const hint = document.getElementById('matchesPermissionHint');
-
-      if (isOrganizerLoggedIn) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0';
-        statusText.textContent = `Режим редагування: Організатор (${ORGANIZER_EMAIL})`;
-        openLoginBtn.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        resetBtn.classList.remove('hidden');
-        importBtn.classList.remove('hidden');
-        hint.innerHTML = `<span class="text-gold-400 font-semibold">✎ Натисніть на будь-який матч, щоб ввести або змінити результат</span>`;
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0';
-        statusText.textContent = 'Режим перегляду (для всіх відвідувачів)';
-        openLoginBtn.classList.remove('hidden');
-        logoutBtn.classList.add('hidden');
-        resetBtn.classList.add('hidden');
-        importBtn.classList.add('hidden');
-        hint.innerHTML = `<span>Лише перегляд • Редагує організатор (${ORGANIZER_EMAIL})</span>`;
-      }
     }
 
     // ==================== РОЗРАХУНОК ТУРНІРНИХ ТАБЛИЦЬ ЗА ПОЛОЖЕННЯМ ====================
@@ -1039,17 +1134,12 @@
       };
 
       const rows = Object.values(map).sort((a, b) => {
-        // 1. Найбільша кількість очок
         if (b.points !== a.points) return b.points - a.points;
-        // 2. Більша кількість перемог
         if (b.wins !== a.wins) return b.wins - a.wins;
-        // 3. Співвідношення партій
         const srDiff = setRatio(b) - setRatio(a);
         if (Math.abs(srDiff) > 1e-6) return srDiff;
-        // 4. Співвідношення м'ячів
         const brDiff = ballRatio(b) - ballRatio(a);
         if (Math.abs(brDiff) > 1e-6) return brDiff;
-        // 5. Особиста зустріч
         return headToHead(a.name, b.name);
       });
 
@@ -1061,7 +1151,6 @@
         team.ballsSumText = team.hasBalls ? `${team.ballsWon}:${team.ballsLost}` : '';
       });
 
-      // Якщо всі показники однакові, позначаємо спільний діапазон місць
       for (let i = 0; i < rows.length; i++) {
         let j = i;
         while (
@@ -1515,10 +1604,11 @@
       }
     }
 
-    function saveMatchScore() {
+    async function saveMatchScore() {
       if (!modalTarget || !isOrganizerLoggedIn) return;
 
       const errEl = document.getElementById('scoreModalError');
+      const saveBtn = document.getElementById('saveMatchScoreBtn');
       errEl.classList.add('hidden');
 
       const rawSets = [
@@ -1583,15 +1673,16 @@
         }
       }
 
+      const nextState = JSON.parse(JSON.stringify(state));
       if (modalTarget.kind === 'group') {
-        const idx = state.groupMatches.findIndex((m) => m.id === modalTarget.id);
+        const idx = nextState.groupMatches.findIndex((m) => m.id === modalTarget.id);
         if (idx !== -1) {
-          state.groupMatches[idx].sets1 = outS1;
-          state.groupMatches[idx].sets2 = outS2;
-          state.groupMatches[idx].setPoints = outS1 === null ? [] : collectedPoints;
+          nextState.groupMatches[idx].sets1 = outS1;
+          nextState.groupMatches[idx].sets2 = outS2;
+          nextState.groupMatches[idx].setPoints = outS1 === null ? [] : collectedPoints;
         }
       } else {
-        const pm = state.playoffMatches[modalTarget.id];
+        const pm = nextState.playoffMatches[modalTarget.id];
         if (pm) {
           pm.sets1 = outS1;
           pm.sets2 = outS2;
@@ -1599,10 +1690,28 @@
         }
       }
 
-      saveTournamentState();
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.classList.add('opacity-70');
+      }
+
+      const prevState = state;
+      state = nextState;
+      const ok = await saveTournamentState();
+
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.classList.remove('opacity-70');
+      }
+
+      if (!ok) {
+        state = prevState;
+        return;
+      }
+
       closeMatchScoreModal();
       renderAll();
-      showAlert('Результат збережено. Таблиці та сітку плей-оф оновлено.', 'success');
+      showAlert('Результат збережено в хмарі. Таблиці та сітку плей-оф оновлено для всіх відвідувачів.', 'success');
     }
 
     // ==================== СКИДАННЯ ДАНИХ ====================
@@ -1615,13 +1724,18 @@
       document.getElementById('resetModal').classList.add('hidden');
     }
 
-    function resetTournamentState() {
+    async function resetTournamentState() {
       if (!isOrganizerLoggedIn) return;
+      const prevState = state;
       state = buildInitialState();
-      saveTournamentState();
+      const ok = await saveTournamentState();
+      if (!ok) {
+        state = prevState;
+        return;
+      }
       closeResetModal();
       renderAll();
-      showAlert('Дані турніру скинуто до стану після 1–2 турів.', 'info');
+      showAlert('Дані турніру в Firestore скинуто до стану після 1–2 турів.', 'info');
     }
 
     // ==================== НАВІГАЦІЯ ТА СПОВІЩЕННЯ ====================
@@ -1676,11 +1790,62 @@
       renderPlayoffSection();
     }
 
+    // Прив'язуємо обробники до window для атрибутів onclick/onchange у HTML
+    Object.assign(window, {
+      exportTournamentJson,
+      triggerImportJson,
+      handleImportJsonFile,
+      openOrganizerLoginModal,
+      closeOrganizerLoginModal,
+      signInWithGoogleOrganizer,
+      logoutOrganizer,
+      switchSection,
+      setStageFilter,
+      openMatchScoreModal,
+      closeMatchScoreModal,
+      setQuickSets,
+      clearScoreInputs,
+      syncSetsFromPoints,
+      saveMatchScore,
+      openResetModal,
+      closeResetModal,
+      resetTournamentState,
+      hideAlertBox
+    });
+
     // Ініціалізація при завантаженні сторінки
-    document.addEventListener('DOMContentLoaded', () => {
-      loadSavedState();
+    document.addEventListener('DOMContentLoaded', async () => {
       updateRoleUI();
       renderAll();
+      subscribeToTournamentDoc();
+
+      try {
+        const redirectResult = await getRedirectResult(auth);
+        if (redirectResult?.user) {
+          const email = (redirectResult.user.email || '').toLowerCase().trim();
+          if (email !== ORGANIZER_EMAIL) {
+            await signOut(auth);
+            showAlert(`Акаунт ${email} не має прав організатора (${ORGANIZER_EMAIL}).`, 'error');
+          }
+        }
+      } catch (err) {
+        console.warn('getRedirectResult error:', err);
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        if (user && (user.email || '').toLowerCase().trim() === ORGANIZER_EMAIL) {
+          isOrganizerLoggedIn = true;
+          currentUserEmail = (user.email || '').toLowerCase().trim();
+        } else {
+          if (user) {
+            try { await signOut(auth); } catch (_) {}
+          }
+          isOrganizerLoggedIn = false;
+          currentUserEmail = '';
+        }
+        updateRoleUI();
+        renderAll();
+      });
     });
   </script>
 </body>
