@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Чемпіонат Рогатинської МТГ з волейболу — Турнірний центр</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRV7BG8N1E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WRV7BG8N1E');
+  </script>
+
   <!-- Підключення Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Шрифти Montserrat та Roboto з підтримкою кирилиці -->
@@ -486,8 +496,9 @@
   </main>
 
   <!-- ФУТЕР -->
-  <footer class="relative z-10 border-t border-navy-800 bg-navy-950/90 py-4 text-center text-xs sm:text-sm text-slate-300">
-    Організаційний комітет • Рогатинська ДЮСШ
+  <footer class="relative z-10 border-t border-navy-800 bg-navy-950/90 py-4 text-center text-xs sm:text-sm text-slate-300 space-y-1">
+    <div>Організаційний комітет • Рогатинська ДЮСШ</div>
+    <div class="text-[11px] text-slate-400">© 2026 Block-Out Team</div>
   </footer>
 
   <!-- ==================== МОДАЛЬНЕ ВІКНО ВХОДУ ОРГАНІЗАТОРА (GOOGLE SIGN-IN) ==================== -->
@@ -1741,6 +1752,11 @@
     // ==================== НАВІГАЦІЯ ТА СПОВІЩЕННЯ ====================
     function switchSection(sectionName) {
       currentSection = sectionName;
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'section_view', {
+          section_name: sectionName
+        });
+      }
       const sections = ['standings', 'matches', 'playoff'];
       sections.forEach((sec) => {
         const el = document.getElementById(`section${sec.charAt(0).toUpperCase() + sec.slice(1)}`);
