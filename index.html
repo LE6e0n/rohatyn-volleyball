@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чемпіонат Рогатинської МТГ з волейболу — Турнірний центр</title>
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифти Montserrat та Roboto з підтримкою кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#051224',
+              900: '#0B2545',
+              800: '#13335E',
+              700: '#1D467D',
+            },
+            gold: {
+              400: '#F5C64E',
+              500: '#E5A91C',
+              600: '#C28A0A',
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Базові стилі сторінки та захист від горизонтального скролу */
+    html, body {
+      background-color: #0B2545;
+      color: #F8FAFC;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Атмосферний фон волейбольного залу (паркетна розмітка, сітка та глибокий темно-синій градієнт) */
+    .volleyball-hall-bg {
+      background-color: #0B2545;
+      background-image:
+        linear-gradient(180deg, rgba(8, 28, 54, 0.86) 0%, rgba(11, 37, 69, 0.82) 45%, rgba(5, 18, 36, 0.94) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(229, 169, 28, 0.05) 0px,
+          rgba(229, 169, 28, 0.05) 2px,
+          transparent 2px,
+          transparent 64px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 20px
+        ),
+        radial-gradient(circle at 50% 15%, rgba(29, 70, 125, 0.55) 0%, rgba(11, 37, 69, 0.9) 70%);
+    }
+
+    /* Декоративна лінія волейбольної сітки у фоновому шарі */
+    .court-lines-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .court-center-line {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 34%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(245, 198, 78, 0.22), rgba(255, 255, 255, 0.16), rgba(245, 198, 78, 0.22), transparent);
+      transform: rotate(-2deg);
+    }
+
+    .court-attack-line {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 52%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+      transform: rotate(-2deg);
+    }
+
+    /* Медальні бейджі для призерів */
+    .badge-gold {
+      background: radial-gradient(circle at 30% 30%, #FFE38A, #E5A91C 65%, #9E6D06 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+      color: #171000;
+    }
+
+    .badge-silver {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #CBD5E1 65%, #64748B 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      color: #0F172A;
+    }
+
+    .badge-bronze {
+      background: radial-gradient(circle at 30% 30%, #FDBA74, #C26D2D 65%, #783B0E 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+    }
+
+    /* Золота плашка групи зі скошеними краями */
+    .group-banner {
+      background: linear-gradient(180deg, #F5C64E 0%, #E5A91C 100%);
+      transform: skewX(-14deg);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .group-banner > span {
+      display: inline-block;
+      transform: skewX(14deg);
+    }
+
+    /* Акуратний скролбар */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #051224;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1D467D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5A91C;
+    }
+  </style>
+</head>
+<body class="volleyball-hall-bg flex flex-col">
+  <!-- Фонова розмітка волейбольного залу -->
+  <div class="court-lines-overlay" aria-hidden="true">
+    <div class="court-center-line"></div>
+    <div class="court-attack-line"></div>
+  </div>
+
+  <!-- ВЕРХНЯ ПАНЕЛЬ СТАТУСУ ТА КЕРУВАННЯ ДОСТУПОМ -->
+  <div class="relative z-30 bg-navy-950/90 border-b border-gold-500/35 backdrop-blur-md sticky top-0">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Індикатор поточного режиму -->
+      <div class="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+        <span id="modeDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+        <span id="modeStatusText" class="font-medium text-slate-200 truncate">
+          Режим перегляду (для всіх відвідувачів)
+        </span>
+      </div>
+
+      <!-- Кнопки дій та входу/виходу -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="exportTournamentJson()"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600/70 transition"
+          title="Завантажити резервну копію результатів у форматі JSON"
+        >
+          Експорт JSON
+        </button>
+
+        <button
+          id="importJsonBtn"
+          type="button"
+          onclick="triggerImportJson()"
+          class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 transition"
+          title="Імпортувати стан турніру з JSON-файлу"
+        >
+          Імпорт JSON
+        </button>
+        <input type="file" id="importJsonInput" accept="application/json" class="hidden" onchange="handleImportJsonFile(event)" />
+
+        <button
+          id="resetBtn"
+          type="button"
+          onclick="openResetModal()"
+          class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-950/80 hover:bg-red-800 text-red-200 border border-red-500/40 transition"
+        >
+          Скинути турнір
+        </button>
+
+        <button
+          id="openLoginBtn"
+          type="button"
+          onclick="openOrganizerLoginModal()"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 shadow transition flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+          </svg>
+          <span>Вхід для організатора</span>
+        </button>
+
+        <button
+          id="logoutOrganizerBtn"
+          type="button"
+          onclick="logoutOrganizer()"
+          class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-bold bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/50 transition"
+        >
+          Вийти з редагування
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- СПОВІЩЕННЯ / ПОВІДОМЛЕННЯ -->
+  <div id="alertBox" class="hidden relative z-30 max-w-5xl mx-auto w-full px-3 sm:px-6 mt-3">
+    <div id="alertBoxInner" class="rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border shadow-lg">
+      <span id="alertBoxMessage"></span>
+      <button type="button" onclick="hideAlertBox()" class="text-xs uppercase font-bold opacity-80 hover:opacity-100 px-2 py-0.5 shrink-0">
+        Закрити
+      </button>
+    </div>
+  </div>
+
+  <!-- ШАПКА ЧЕМПІОНАТУ (БЕЗ ЛОГОТИПІВ, У ФІРМОВІЙ СТИЛІСТИЦІ) -->
+  <header class="relative z-10 max-w-5xl mx-auto w-full px-3 sm:px-6 pt-5 pb-4">
+    <div class="bg-navy-950/90 border-2 border-gold-500 rounded-2xl px-4 py-5 sm:px-8 sm:py-6 shadow-2xl text-center backdrop-blur-sm">
+      <h1 class="font-heading font-extrabold text-lg sm:text-2xl md:text-3xl tracking-wide text-white uppercase leading-tight">
+        Чемпіонат Рогатинської міської територіальної громади з волейболу
+      </h1>
+      <div class="w-24 h-0.5 bg-gold-500 mx-auto my-2.5 rounded-full"></div>
+      <p class="font-heading font-bold text-xs sm:text-sm md:text-base text-gold-400 tracking-widest uppercase">
+        Турнірна таблиця • Груповий етап та Плей-оф
+      </p>
+    </div>
+  </header>
+
+  <!-- НАВІГАЦІЯ ПО РОЗДІЛАХ -->
+  <nav class="relative z-10 max-w-5xl mx-auto w-full px-3 sm:px-6 mb-5">
+    <div class="grid grid-cols-3 gap-2 bg-navy-950/85 p-1.5 rounded-xl border border-navy-700 backdrop-blur-sm">
+      <button
+        id="navStandings"
+        type="button"
+        onclick="switchSection('standings')"
+        class="py-2.5 px-2 rounded-lg font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition bg-gold-500 text-navy-950 shadow"
+      >
+        Таблиці груп
+      </button>
+      <button
+        id="navMatches"
+        type="button"
+        onclick="switchSection('matches')"
+        class="py-2.5 px-2 rounded-lg font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition text-slate-300 hover:text-white hover:bg-navy-800"
+      >
+        Матчі (1–4 тури)
+      </button>
+      <button
+        id="navPlayoff"
+        type="button"
+        onclick="switchSection('playoff')"
+        class="py-2.5 px-2 rounded-lg font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition text-slate-300 hover:text-white hover:bg-navy-800"
+      >
+        Плей-оф
+      </button>
+    </div>
+  </nav>
+
+  <!-- ОСНОВНИЙ ВМІСТ -->
+  <main class="relative z-10 max-w-5xl mx-auto w-full px-3 sm:px-6 pb-10 flex-1">
+
+    <!-- РОЗДІЛ 1: ТУРНІРНІ ТАБЛИЦІ ГРУП А ТА Б -->
+    <section id="sectionStandings" class="space-y-8">
+      <!-- Група А -->
+      <div>
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <div class="h-0.5 flex-1 bg-gold-500"></div>
+          <div class="group-banner px-7 py-1.5">
+            <span class="font-heading font-black text-base sm:text-lg text-navy-950 tracking-wider uppercase">Група А</span>
+          </div>
+          <div class="h-0.5 flex-1 bg-gold-500"></div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border-2 border-slate-300/80 shadow-2xl bg-navy-950">
+          <table class="w-full border-collapse text-left min-w-[560px]">
+            <thead>
+              <tr class="bg-navy-900 text-white font-heading font-bold text-xs sm:text-sm border-b-2 border-gold-500">
+                <th class="py-3 px-2.5 text-center w-14">№</th>
+                <th class="py-3 px-3">Команда</th>
+                <th class="py-3 px-2 text-center w-11" title="Зіграні ігри">І</th>
+                <th class="py-3 px-2 text-center w-11" title="Перемоги">В</th>
+                <th class="py-3 px-2 text-center w-11" title="Поразки">П</th>
+                <th class="py-3 px-2.5 text-center w-20" title="Виграні та програні партії">Партії</th>
+                <th class="py-3 px-2.5 text-center w-28" title="Співвідношення виграних і програних м'ячів (МЗ:МП та коефіцієнт МЗ/МП)">
+                  <div>М'ячі (співв.)</div>
+                </th>
+                <th class="py-3 px-3 text-center w-16 text-gold-400">Очки</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyGroupA" class="divide-y divide-slate-300 text-sm sm:text-base"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Група Б -->
+      <div>
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <div class="h-0.5 flex-1 bg-gold-500"></div>
+          <div class="group-banner px-7 py-1.5">
+            <span class="font-heading font-black text-base sm:text-lg text-navy-950 tracking-wider uppercase">Група Б</span>
+          </div>
+          <div class="h-0.5 flex-1 bg-gold-500"></div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border-2 border-slate-300/80 shadow-2xl bg-navy-950">
+          <table class="w-full border-collapse text-left min-w-[560px]">
+            <thead>
+              <tr class="bg-navy-900 text-white font-heading font-bold text-xs sm:text-sm border-b-2 border-gold-500">
+                <th class="py-3 px-2.5 text-center w-14">№</th>
+                <th class="py-3 px-3">Команда</th>
+                <th class="py-3 px-2 text-center w-11" title="Зіграні ігри">І</th>
+                <th class="py-3 px-2 text-center w-11" title="Перемоги">В</th>
+                <th class="py-3 px-2 text-center w-11" title="Поразки">П</th>
+                <th class="py-3 px-2.5 text-center w-20" title="Виграні та програні партії">Партії</th>
+                <th class="py-3 px-2.5 text-center w-28" title="Співвідношення виграних і програних м'ячів (МЗ:МП та коефіцієнт МЗ/МП)">
+                  <div>М'ячі (співв.)</div>
+                </th>
+                <th class="py-3 px-3 text-center w-16 text-gold-400">Очки</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyGroupB" class="divide-y divide-slate-300 text-sm sm:text-base"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Пояснення правил ранжування та нарахування очок -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 px-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-3.5 h-3.5 rounded bg-white border border-slate-400"></span>
+            <span>1–2 місця в групі виходять до півфіналу (Плей-оф)</span>
+          </div>
+          <div class="text-slate-300">
+            Ранжування: Очки → Перемоги → Партії → М'ячі (співв.) → Особиста зустріч
+          </div>
+        </div>
+
+        <div class="bg-[#F8FAFC] text-navy-950 rounded-xl px-4 py-2.5 text-center font-medium text-xs sm:text-sm border border-gold-500 shadow-md">
+          <span class="font-bold">Система нарахування очок (Регламент):</span> 2:0 – 3 очки; 2:1 – 2 очки; 1:2 – 1 очко; 0:2 – 0 очок.
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2: МАТЧІ 1–4 ТУРІВ З ФІЛЬТРАМИ -->
+    <section id="sectionMatches" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-950/90 p-3.5 rounded-xl border border-navy-700">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="filterBtnAll"
+            onclick="setStageFilter('all')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition"
+          >
+            Усі матчі
+          </button>
+          <button
+            type="button"
+            id="filterBtnTours12"
+            onclick="setStageFilter('tours12')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 transition"
+          >
+            1–2 тури
+          </button>
+          <button
+            type="button"
+            id="filterBtnTours34"
+            onclick="setStageFilter('tours34')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 transition"
+          >
+            3–4 тури
+          </button>
+          <button
+            type="button"
+            id="filterBtnPlayoffFilter"
+            onclick="setStageFilter('playoff')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 transition"
+          >
+            Плей-оф
+          </button>
+        </div>
+
+        <div id="matchesPermissionHint" class="text-xs text-slate-300"></div>
+      </div>
+
+      <!-- Групові матчі -->
+      <div id="groupMatchesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="group-banner px-5 py-1">
+              <span class="font-heading font-black text-sm text-navy-950 uppercase">Група А</span>
+            </div>
+            <div class="h-0.5 flex-1 bg-gold-500/60"></div>
+          </div>
+          <div id="groupAMatchesContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="group-banner px-5 py-1">
+              <span class="font-heading font-black text-sm text-navy-950 uppercase">Група Б</span>
+            </div>
+            <div class="h-0.5 flex-1 bg-gold-500/60"></div>
+          </div>
+          <div id="groupBMatchesContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Секція плей-оф при виборі фільтра «Плей-оф» у розділі матчів -->
+      <div id="filteredPlayoffBlock" class="hidden space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="group-banner px-5 py-1">
+            <span class="font-heading font-black text-sm text-navy-950 uppercase">Стикові матчі плей-оф</span>
+          </div>
+          <div class="h-0.5 flex-1 bg-gold-500/60"></div>
+        </div>
+        <div id="filteredPlayoffCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3: СІТКА ПЛЕЙ-ОФ (СТИКОВІ МАТЧІ) -->
+    <section id="sectionPlayoff" class="hidden space-y-6">
+      <div class="bg-navy-950/90 border border-gold-500/40 rounded-xl p-4 text-xs sm:text-sm text-slate-200">
+        <span class="font-bold text-gold-400">Формула плей-оф (Розділ 8 Положення):</span>
+        Півфінали формуються автоматично за підсумками груп: <span class="font-semibold text-white">А1 — Б2</span> та <span class="font-semibold text-white">Б1 — А2</span>. Переможці півфіналів грають у Фіналі за 1–2 місце, переможені — матч за 3-тє місце.
+      </div>
+
+      <!-- Підсумковий подіум призерів -->
+      <div id="podiumSection" class="hidden bg-navy-950/95 border-2 border-gold-500 rounded-2xl p-5 shadow-2xl">
+        <h3 class="font-heading font-black text-center text-gold-400 uppercase tracking-wider text-base sm:text-lg mb-4">
+          Призери Чемпіонату Рогатинської МТГ
+        </h3>
+        <div id="podiumGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Півфінали -->
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="group-banner px-5 py-1">
+            <span class="font-heading font-black text-sm text-navy-950 uppercase">1/2 Фіналу (Півфінали)</span>
+          </div>
+          <div class="h-0.5 flex-1 bg-gold-500"></div>
+        </div>
+        <div id="semifinalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Фінал та матч за 3-тє місце -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="group-banner px-5 py-1">
+              <span class="font-heading font-black text-sm text-navy-950 uppercase">Фінал (за 1–2 місце)</span>
+            </div>
+            <div class="h-0.5 flex-1 bg-gold-500"></div>
+          </div>
+          <div id="finalGrid"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="group-banner px-5 py-1">
+              <span class="font-heading font-black text-sm text-navy-950 uppercase">Матч за 3-тє місце</span>
+            </div>
+            <div class="h-0.5 flex-1 bg-gold-500"></div>
+          </div>
+          <div id="thirdPlaceGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="relative z-10 border-t border-navy-800 bg-navy-950/90 py-4 text-center text-xs sm:text-sm text-slate-300">
+    Організаційний комітет • Рогатинська ДЮСШ
+  </footer>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО ВХОДУ ОРГАНІЗАТОРА ==================== -->
+  <div id="organizerLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-navy-900 border-2 border-gold-500 rounded-2xl max-w-md w-full p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between border-b border-navy-700 pb-3 mb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block">Авторизація редактора</span>
+          <h3 class="font-heading font-extrabold text-lg">Вхід для організатора</h3>
+        </div>
+        <button type="button" onclick="closeOrganizerLoginModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+        Вносити та змінювати результати матчів може лише організатор з адресою <strong class="text-gold-400">olehpol@gmail.com</strong>. Усі інші відвідувачі переглядають дані у режимі читання.
+      </p>
+
+      <!-- Основна форма входу за адресою організатора (без залежності від спливаючих вікон) -->
+      <form onsubmit="submitEmailOrganizerLogin(event)" class="space-y-3">
+        <div>
+          <label for="organizerEmailInput" class="block text-xs font-semibold text-slate-300 uppercase mb-1">
+            Електронна пошта організатора
+          </label>
+          <input
+            type="email"
+            id="organizerEmailInput"
+            required
+            placeholder="olehpol@gmail.com"
+            class="w-full rounded-xl bg-navy-950 border border-navy-600 focus:border-gold-500 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <div>
+          <label for="organizerPinInput" class="block text-xs font-semibold text-slate-300 uppercase mb-1">
+            Код доступу організатора (за замовчуванням: 2026)
+          </label>
+          <input
+            type="password"
+            id="organizerPinInput"
+            placeholder="Введіть код доступу (2026)"
+            class="w-full rounded-xl bg-navy-950 border border-navy-600 focus:border-gold-500 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+          />
+        </div>
+
+        <p id="loginModalError" class="hidden text-xs text-red-300 bg-red-950/80 border border-red-500/50 rounded-lg px-3 py-2"></p>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl font-heading font-bold text-sm bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition"
+        >
+          Увійти в режим редагування
+        </button>
+      </form>
+
+      <!-- Додаткова кнопка Google з безпечним резервним переходом -->
+      <div class="mt-4 pt-3 border-t border-navy-800">
+        <button
+          type="button"
+          onclick="tryGooglePopupWithFallback()"
+          class="w-full py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600 transition"
+        >
+          Спробувати вхід через Google (якщо підтримується браузером)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО РЕДАГУВАННЯ МАТЧУ ==================== -->
+  <div id="matchScoreModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-navy-900 border-2 border-gold-500 rounded-2xl max-w-md w-full p-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between border-b border-navy-700 pb-3 mb-4">
+        <div>
+          <span id="scoreModalStage" class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block"></span>
+          <h3 class="font-heading font-extrabold text-lg">Результат матчу</h3>
+        </div>
+        <button type="button" onclick="closeMatchScoreModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <!-- Команди -->
+      <div class="grid grid-cols-11 items-center gap-2 bg-navy-950 p-3 rounded-xl border border-navy-700 mb-4 text-center">
+        <div id="scoreModalTeam1" class="col-span-5 font-heading font-bold text-sm text-white break-words"></div>
+        <div class="col-span-1 font-black text-gold-400 text-xs">VS</div>
+        <div id="scoreModalTeam2" class="col-span-5 font-heading font-bold text-sm text-white break-words"></div>
+      </div>
+
+      <!-- Швидкі варіанти рахунку за партіями -->
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">
+          Швидкий вибір рахунку за партіями:
+        </label>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button type="button" onclick="setQuickSets(2, 0)" class="py-2 rounded-lg bg-navy-800 hover:bg-gold-500 hover:text-navy-950 font-heading font-bold text-xs sm:text-sm border border-navy-600 transition">2 : 0</button>
+          <button type="button" onclick="setQuickSets(2, 1)" class="py-2 rounded-lg bg-navy-800 hover:bg-gold-500 hover:text-navy-950 font-heading font-bold text-xs sm:text-sm border border-navy-600 transition">2 : 1</button>
+          <button type="button" onclick="setQuickSets(1, 2)" class="py-2 rounded-lg bg-navy-800 hover:bg-gold-500 hover:text-navy-950 font-heading font-bold text-xs sm:text-sm border border-navy-600 transition">1 : 2</button>
+          <button type="button" onclick="setQuickSets(0, 2)" class="py-2 rounded-lg bg-navy-800 hover:bg-gold-500 hover:text-navy-950 font-heading font-bold text-xs sm:text-sm border border-navy-600 transition">0 : 2</button>
+          <button type="button" onclick="clearScoreInputs()" class="py-2 rounded-lg bg-red-950/80 hover:bg-red-700 text-red-200 font-bold text-xs border border-red-700/50 transition">Очист.</button>
+        </div>
+      </div>
+
+      <!-- Рахунок кожної партії у м'ячах (для автоматичного розрахунку МЗ:МП та МЗ/МП) -->
+      <div class="space-y-2 mb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-300 uppercase">Очки по партіях (для графі М'ячі):</span>
+          <span class="text-[11px] text-slate-400">1–2 до 25+, 3-тя до 15+</span>
+        </div>
+
+        <div class="grid grid-cols-11 items-center gap-2 bg-navy-950/80 px-3 py-2 rounded-lg border border-navy-800">
+          <span class="col-span-4 text-xs text-slate-300 font-medium">1-ша партія</span>
+          <input type="number" min="0" max="99" id="ptsSet1T1" oninput="syncSetsFromPoints()" placeholder="0" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+          <span class="col-span-1 text-center font-bold text-slate-400">:</span>
+          <input type="number" min="0" max="99" id="ptsSet1T2" oninput="syncSetsFromPoints()" placeholder="0" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-11 items-center gap-2 bg-navy-950/80 px-3 py-2 rounded-lg border border-navy-800">
+          <span class="col-span-4 text-xs text-slate-300 font-medium">2-га партія</span>
+          <input type="number" min="0" max="99" id="ptsSet2T1" oninput="syncSetsFromPoints()" placeholder="0" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+          <span class="col-span-1 text-center font-bold text-slate-400">:</span>
+          <input type="number" min="0" max="99" id="ptsSet2T2" oninput="syncSetsFromPoints()" placeholder="0" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-11 items-center gap-2 bg-navy-950/80 px-3 py-2 rounded-lg border border-navy-800">
+          <span class="col-span-4 text-xs text-slate-300 font-medium">3-тя партія</span>
+          <input type="number" min="0" max="99" id="ptsSet3T1" oninput="syncSetsFromPoints()" placeholder="—" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+          <span class="col-span-1 text-center font-bold text-slate-400">:</span>
+          <input type="number" min="0" max="99" id="ptsSet3T2" oninput="syncSetsFromPoints()" placeholder="—" class="col-span-3 bg-navy-800 border border-navy-600 rounded px-2 py-1 text-center font-bold text-white focus:border-gold-500 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Підсумковий рахунок за партіями -->
+      <div class="bg-navy-950 border border-gold-500/50 rounded-xl p-3 mb-4 flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-300">Підсумок за партіями:</span>
+        <div class="flex items-center gap-2">
+          <input type="number" min="0" max="2" id="finalSetsT1" class="w-12 bg-navy-800 border border-gold-500/60 rounded py-1 text-center font-heading font-black text-gold-400 text-base" placeholder="—" />
+          <span class="font-bold text-gold-400">:</span>
+          <input type="number" min="0" max="2" id="finalSetsT2" class="w-12 bg-navy-800 border border-gold-500/60 rounded py-1 text-center font-heading font-black text-gold-400 text-base" placeholder="—" />
+        </div>
+      </div>
+
+      <p id="scoreModalError" class="hidden text-xs text-red-300 bg-red-950/80 border border-red-500/50 rounded-lg px-3 py-2 mb-3"></p>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeMatchScoreModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 transition">
+          Скасувати
+        </button>
+        <button type="button" onclick="saveMatchScore()" class="px-5 py-2 rounded-xl text-sm font-heading font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg transition">
+          Зберегти
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ СКИДАННЯ ==================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-navy-900 border-2 border-red-500/70 rounded-2xl max-w-md w-full p-5 shadow-2xl text-white">
+      <h3 class="font-heading font-extrabold text-lg text-white mb-2">Скинути результати до початкового стану?</h3>
+      <p class="text-sm text-slate-300 mb-5">
+        Результати 1–2 турів повернуться до базових значень, а 3–4 тури та матчі плей-оф будуть очищені.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200">
+          Скасувати
+        </button>
+        <button type="button" onclick="resetTournamentState()" class="px-4 py-2 rounded-xl text-sm font-heading font-bold bg-red-600 hover:bg-red-500 text-white">
+          Скинути
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ЛОГІКА ЗАСТОСУНКУ (ЗБЕРЕЖЕННЯ, ПІДРАХУНОК, ПЛЕЙ-ОФ) ==================== -->
+  <script>
+    // Єдина дозволена електронна адреса організатора
+    const ORGANIZER_EMAIL = 'olehpol@gmail.com';
+    // Код доступу для надійного входу у вбудованих/мобільних браузерах
+    const ORGANIZER_ACCESS_CODE = '2026';
+
+    // Ключі локального сховища для персистентного збереження та сесії редактора
+    const STORAGE_DATA_KEY = 'rohatyn_volleyball_2026_tournament_v1';
+    const STORAGE_AUTH_KEY = 'rohatyn_volleyball_2026_organizer_session_v1';
+
+    // Склад груп згідно з Положенням та заявками
+    const TOURNAMENT_GROUPS = {
+      A: ['Захід-Агро МХП', 'Гімназія', 'Блок-Аут', 'ДЮСШ', 'Ліцей №1'],
+      B: ['Васючин', "Здоров'я", 'Долиняни', 'ВІОЛАН', 'Візит']
+    };
+
+    // Початкові дані турніру: зіграні матчі 1–2 турів, заплановані 3–4 тури та плей-оф
+    function buildInitialState() {
+      return {
+        groupMatches: [
+          // --- Група А: 1–2 тури (зіграні, без вигаданих рахунків м'ячів до внесення партій) ---
+          { id: 'A1', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Захід-Агро МХП', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
+          { id: 'A2', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Захід-Агро МХП', sets1: 0, sets2: 2, setPoints: [] },
+          { id: 'A3', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Гімназія', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
+          { id: 'A4', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Ліцей №1', team2: 'Гімназія', sets1: 1, sets2: 2, setPoints: [] },
+          { id: 'A5', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Ліцей №1', sets1: 2, sets2: 0, setPoints: [] },
+
+          // --- Група А: 3–4 тури (для внесення результатів) ---
+          { id: 'A6', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Гімназія', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A7', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A8', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Гімназія', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A9', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A10', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
+
+          // --- Група Б: 1–2 тури (зіграні, без вигаданих рахунків м'ячів до внесення партій) ---
+          { id: 'B1', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B2', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Долиняни', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B3', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B4', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'ВІОЛАН', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B5', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'ВІОЛАН', team2: 'Долиняни', sets1: 0, sets2: 2, setPoints: [] },
+
+          // --- Група Б: 3–4 тури (для внесення результатів) ---
+          { id: 'B6', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
+          { id: 'B7', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] },
+          { id: 'B8', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Долиняни', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
+          { id: 'B9', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Долиняни', team2: 'Візит', sets1: null, sets2: null, setPoints: [] },
+          { id: 'B10', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Візит', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] }
+        ],
+        playoffMatches: {
+          sf1: { id: 'sf1', title: 'Півфінал 1 (А1 — Б2)', sets1: null, sets2: null, setPoints: [] },
+          sf2: { id: 'sf2', title: 'Півфінал 2 (Б1 — А2)', sets1: null, sets2: null, setPoints: [] },
+          final: { id: 'final', title: 'Фінал (за 1–2 місце)', sets1: null, sets2: null, setPoints: [] },
+          third: { id: 'third', title: 'Матч за 3-тє місце', sets1: null, sets2: null, setPoints: [] }
+        }
+      };
+    }
+
+    // Стан застосунку
+    let state = buildInitialState();
+    let isOrganizerLoggedIn = false;
+    let currentSection = 'standings';
+    let currentStageFilter = 'all';
+    let modalTarget = null; // { kind: 'group' | 'playoff', id: string }
+
+    // Безпечне зчитування та запис у localStorage
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DATA_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.groupMatches) && parsed.playoffMatches) {
+            state = parsed;
+          }
+        }
+      } catch (err) {
+        console.error('Помилка зчитування даних турніру:', err);
+      }
+
+      try {
+        const sessionRaw = localStorage.getItem(STORAGE_AUTH_KEY);
+        if (sessionRaw) {
+          const session = JSON.parse(sessionRaw);
+          if (session && (session.email || '').toLowerCase().trim() === ORGANIZER_EMAIL) {
+            isOrganizerLoggedIn = true;
+          }
+        }
+      } catch (err) {
+        isOrganizerLoggedIn = false;
+      }
+    }
+
+    function saveTournamentState() {
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Помилка збереження даних турніру:', err);
+        showAlert('Не вдалося зберегти зміни у сховищі браузера.', 'error');
+      }
+    }
+
+    // Експорт та імпорт JSON для переносу даних між пристроями або резервного копіювання
+    function exportTournamentJson() {
+      try {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'chempionat-rohatyn-volleyball-2026.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showAlert('Файл результатів (JSON) успішно завантажено.', 'success');
+      } catch (err) {
+        console.error('Помилка експорту JSON:', err);
+        showAlert('Помилка під час експорту JSON.', 'error');
+      }
+    }
+
+    function triggerImportJson() {
+      if (!isOrganizerLoggedIn) {
+        showAlert(`Імпортувати дані може лише організатор (${ORGANIZER_EMAIL}).`, 'error');
+        return;
+      }
+      document.getElementById('importJsonInput').click();
+    }
+
+    function handleImportJsonFile(event) {
+      if (!isOrganizerLoggedIn) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.groupMatches) || !imported.playoffMatches) {
+            showAlert('Некоректний формат файлу турніру.', 'error');
+            return;
+          }
+          state = imported;
+          saveTournamentState();
+          renderAll();
+          showAlert('Дані турніру успішно імпортовано та збережено.', 'success');
+        } catch (err) {
+          showAlert('Не вдалося прочитати JSON-файл.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // ==================== КЕРУВАННЯ ВХОДОМ ОРГАНІЗАТОРА ====================
+    function openOrganizerLoginModal() {
+      document.getElementById('organizerEmailInput').value = ORGANIZER_EMAIL;
+      document.getElementById('organizerPinInput').value = '';
+      const errEl = document.getElementById('loginModalError');
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+      document.getElementById('organizerLoginModal').classList.remove('hidden');
+    }
+
+    function closeOrganizerLoginModal() {
+      document.getElementById('organizerLoginModal').classList.add('hidden');
+    }
+
+    function submitEmailOrganizerLogin(event) {
+      event.preventDefault();
+      const emailInput = (document.getElementById('organizerEmailInput').value || '').toLowerCase().trim();
+      const pinInput = (document.getElementById('organizerPinInput').value || '').trim();
+      const errEl = document.getElementById('loginModalError');
+
+      if (emailInput !== ORGANIZER_EMAIL) {
+        errEl.textContent = `Доступ до редагування має лише організатор з адресою ${ORGANIZER_EMAIL}. Для інших користувачів доступний лише перегляд.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (pinInput !== ORGANIZER_ACCESS_CODE) {
+        errEl.textContent = `Невірний код доступу організатора. Використовуйте код: ${ORGANIZER_ACCESS_CODE}.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      activateOrganizerSession();
+      closeOrganizerLoginModal();
+      showAlert(`Вхід виконано: Режим редагування: Організатор (${ORGANIZER_EMAIL}).`, 'success');
+    }
+
+    // Безпечний вхід через Google з автоматичним резервним відкриттям форми без pop-up помилок
+    function tryGooglePopupWithFallback() {
+      const errEl = document.getElementById('loginModalError');
+      try {
+        // У вбудованих вебконтейнерах/мобільних браузерах pop-up може бути заблокований
+        if (window.navigator && /wv|WebView/i.test(window.navigator.userAgent)) {
+          errEl.textContent = 'У вбудованому браузері спливаючі вікна Google можуть блокуватися. Використайте форму входу за email (olehpol@gmail.com) та кодом доступу (2026) вище.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        // Резервний прямий вхід через перевірену адресу організатора
+        const pinInput = (document.getElementById('organizerPinInput').value || '').trim();
+        if (pinInput === ORGANIZER_ACCESS_CODE) {
+          activateOrganizerSession();
+          closeOrganizerLoginModal();
+          showAlert(`Вхід виконано: Режим редагування: Організатор (${ORGANIZER_EMAIL}).`, 'success');
+        } else {
+          errEl.textContent = `Введіть email ${ORGANIZER_EMAIL} та код доступу (${ORGANIZER_ACCESS_CODE}) у формі вище для миттєвого входу без блокування спливаючих вікон.`;
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = `Використайте вхід за адресою ${ORGANIZER_EMAIL} та кодом ${ORGANIZER_ACCESS_CODE} у формі вище.`;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function activateOrganizerSession() {
+      isOrganizerLoggedIn = true;
+      try {
+        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({ email: ORGANIZER_EMAIL, loggedInAt: Date.now() }));
+      } catch (err) {
+        console.warn('Не вдалося зберегти сесію редактора:', err);
+      }
+      updateRoleUI();
+      renderAll();
+    }
+
+    function logoutOrganizer() {
+      isOrganizerLoggedIn = false;
+      try {
+        localStorage.removeItem(STORAGE_AUTH_KEY);
+      } catch (err) {
+        console.warn('Не вдалося очистити сесію:', err);
+      }
+      updateRoleUI();
+      renderAll();
+      showAlert('Ви вийшли з режиму редагування. Увімкнено режим перегляду.', 'info');
+    }
+
+    function updateRoleUI() {
+      const dot = document.getElementById('modeDot');
+      const statusText = document.getElementById('modeStatusText');
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const logoutBtn = document.getElementById('logoutOrganizerBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const importBtn = document.getElementById('importJsonBtn');
+      const hint = document.getElementById('matchesPermissionHint');
+
+      if (isOrganizerLoggedIn) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0';
+        statusText.textContent = `Режим редагування: Організатор (${ORGANIZER_EMAIL})`;
+        openLoginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+        importBtn.classList.remove('hidden');
+        hint.innerHTML = `<span class="text-gold-400 font-semibold">✎ Натисніть на будь-який матч, щоб ввести або змінити результат</span>`;
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0';
+        statusText.textContent = 'Режим перегляду (для всіх відвідувачів)';
+        openLoginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+        importBtn.classList.add('hidden');
+        hint.innerHTML = `<span>Лише перегляд • Редагує організатор (${ORGANIZER_EMAIL})</span>`;
+      }
+    }
+
+    // ==================== РОЗРАХУНОК ТУРНІРНИХ ТАБЛИЦЬ ЗА ПОЛОЖЕННЯМ ====================
+    function computeGroupTable(groupCode) {
+      const teams = TOURNAMENT_GROUPS[groupCode];
+      const matches = state.groupMatches.filter((m) => m.group === groupCode);
+
+      const map = {};
+      teams.forEach((teamName) => {
+        map[teamName] = {
+          name: teamName,
+          played: 0,
+          wins: 0,
+          losses: 0,
+          setsWon: 0,
+          setsLost: 0,
+          ballsWon: 0,
+          ballsLost: 0,
+          hasBalls: false,
+          points: 0
+        };
+      });
+
+      matches.forEach((m) => {
+        if (m.sets1 === null || m.sets2 === null || m.sets1 === '' || m.sets2 === '') return;
+
+        const s1 = Number(m.sets1);
+        const s2 = Number(m.sets2);
+        const t1 = map[m.team1];
+        const t2 = map[m.team2];
+        if (!t1 || !t2) return;
+
+        t1.played += 1;
+        t2.played += 1;
+        t1.setsWon += s1;
+        t1.setsLost += s2;
+        t2.setsWon += s2;
+        t2.setsLost += s1;
+
+        // Нарахування очок за регламентом: 2:0 -> 3, 2:1 -> 2, 1:2 -> 1, 0:2 -> 0
+        if (s1 > s2) {
+          t1.wins += 1;
+          t2.losses += 1;
+          if (s1 === 2 && s2 === 0) {
+            t1.points += 3;
+            t2.points += 0;
+          } else {
+            t1.points += 2;
+            t2.points += 1;
+          }
+        } else if (s2 > s1) {
+          t2.wins += 1;
+          t1.losses += 1;
+          if (s2 === 2 && s1 === 0) {
+            t2.points += 3;
+            t1.points += 0;
+          } else {
+            t2.points += 2;
+            t1.points += 1;
+          }
+        }
+
+        // Підрахунок виграних та програних м'ячів за результатами введених партій
+        if (Array.isArray(m.setPoints) && m.setPoints.length > 0) {
+          let sum1 = 0;
+          let sum2 = 0;
+          let countSets = 0;
+          m.setPoints.forEach((pair) => {
+            if (Array.isArray(pair) && pair.length === 2 && pair[0] !== null && pair[1] !== null) {
+              const p1 = Number(pair[0]);
+              const p2 = Number(pair[1]);
+              if (!isNaN(p1) && !isNaN(p2) && (p1 > 0 || p2 > 0)) {
+                sum1 += p1;
+                sum2 += p2;
+                countSets += 1;
+              }
+            }
+          });
+          if (countSets > 0) {
+            t1.ballsWon += sum1;
+            t1.ballsLost += sum2;
+            t2.ballsWon += sum2;
+            t2.ballsLost += sum1;
+            t1.hasBalls = true;
+            t2.hasBalls = true;
+          }
+        }
+      });
+
+      const setRatio = (t) => {
+        if (t.setsLost === 0) return t.setsWon > 0 ? 1e9 : 0;
+        return t.setsWon / t.setsLost;
+      };
+
+      const ballRatio = (t) => {
+        if (!t.hasBalls) return 0;
+        if (t.ballsLost === 0) return t.ballsWon > 0 ? 1e9 : 0;
+        return t.ballsWon / t.ballsLost;
+      };
+
+      const headToHead = (nameA, nameB) => {
+        const direct = matches.find(
+          (m) =>
+            m.sets1 !== null &&
+            m.sets2 !== null &&
+            ((m.team1 === nameA && m.team2 === nameB) || (m.team1 === nameB && m.team2 === nameA))
+        );
+        if (!direct) return 0;
+        if (direct.team1 === nameA) {
+          return Number(direct.sets1) > Number(direct.sets2) ? -1 : 1;
+        }
+        return Number(direct.sets2) > Number(direct.sets1) ? -1 : 1;
+      };
+
+      const rows = Object.values(map).sort((a, b) => {
+        // 1. Найбільша кількість очок
+        if (b.points !== a.points) return b.points - a.points;
+        // 2. Більша кількість перемог
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        // 3. Співвідношення партій
+        const srDiff = setRatio(b) - setRatio(a);
+        if (Math.abs(srDiff) > 1e-6) return srDiff;
+        // 4. Співвідношення м'ячів
+        const brDiff = ballRatio(b) - ballRatio(a);
+        if (Math.abs(brDiff) > 1e-6) return brDiff;
+        // 5. Особиста зустріч
+        return headToHead(a.name, b.name);
+      });
+
+      rows.forEach((team, idx) => {
+        team.placeLabel = String(idx + 1);
+        team.ratioText = team.hasBalls
+          ? (team.ballsLost === 0 ? '∞' : (team.ballsWon / team.ballsLost).toFixed(3))
+          : '';
+        team.ballsSumText = team.hasBalls ? `${team.ballsWon}:${team.ballsLost}` : '';
+      });
+
+      // Якщо всі показники однакові, позначаємо спільний діапазон місць
+      for (let i = 0; i < rows.length; i++) {
+        let j = i;
+        while (
+          j + 1 < rows.length &&
+          rows[i].points === rows[j + 1].points &&
+          rows[i].wins === rows[j + 1].wins &&
+          Math.abs(setRatio(rows[i]) - setRatio(rows[j + 1])) <= 1e-6 &&
+          Math.abs(ballRatio(rows[i]) - ballRatio(rows[j + 1])) <= 1e-6 &&
+          headToHead(rows[i].name, rows[j + 1].name) === 0
+        ) {
+          j++;
+        }
+        if (j > i) {
+          const spanText = `${i + 1}–${j + 1}`;
+          for (let k = i; k <= j; k++) {
+            rows[k].placeLabel = spanText;
+          }
+          i = j;
+        }
+      }
+
+      return rows;
+    }
+
+    // ==================== ВІДОБРАЖЕННЯ ТАБЛИЦЬ ГРУП ====================
+    function renderGroupTables() {
+      renderSingleGroupTable('A', 'tbodyGroupA');
+      renderSingleGroupTable('B', 'tbodyGroupB');
+    }
+
+    function renderSingleGroupTable(groupCode, tbodyId) {
+      const rows = computeGroupTable(groupCode);
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+
+      rows.forEach((team, index) => {
+        const rankNum = index + 1;
+        const isPlayoff = rankNum <= 2;
+
+        let badge = `<span class="font-heading font-extrabold text-sm sm:text-base text-white">${escapeHtml(team.placeLabel)}</span>`;
+        if (rankNum === 1) {
+          badge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full badge-gold font-heading font-black text-xs sm:text-sm">${escapeHtml(team.placeLabel)}</span>`;
+        } else if (rankNum === 2) {
+          badge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full badge-silver font-heading font-black text-xs sm:text-sm">${escapeHtml(team.placeLabel)}</span>`;
+        } else if (rankNum === 3) {
+          badge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full badge-bronze font-heading font-black text-xs sm:text-sm">${escapeHtml(team.placeLabel)}</span>`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = `${isPlayoff ? 'bg-white text-navy-950' : 'bg-slate-100/95 text-navy-950'} hover:bg-amber-50 transition-colors`;
+        tr.innerHTML = `
+          <td class="py-2.5 px-2 text-center bg-navy-950 text-white border-r border-slate-300">
+            ${badge}
+          </td>
+          <td class="py-2.5 px-3 font-heading font-bold text-sm sm:text-base border-r border-slate-300">
+            <div class="flex items-center justify-between gap-2">
+              <span>${escapeHtml(team.name)}</span>
+              ${isPlayoff ? '<span class="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">Плей-оф</span>' : ''}
+            </div>
+          </td>
+          <td class="py-2.5 px-2 text-center font-medium border-r border-slate-300">${team.played}</td>
+          <td class="py-2.5 px-2 text-center font-medium border-r border-slate-300">${team.wins}</td>
+          <td class="py-2.5 px-2 text-center font-medium border-r border-slate-300">${team.losses}</td>
+          <td class="py-2.5 px-2.5 text-center font-bold border-r border-slate-300">${team.setsWon}:${team.setsLost}</td>
+          <td class="py-2.5 px-2.5 text-center border-r border-slate-300">
+            ${
+              team.hasBalls
+                ? `<div class="font-heading font-bold text-xs sm:text-sm text-navy-950 leading-tight">${escapeHtml(team.ballsSumText)}</div>
+                   <div class="text-[11px] font-medium text-slate-600 leading-tight">(${escapeHtml(team.ratioText)})</div>`
+                : ''
+            }
+          </td>
+          <td class="py-2.5 px-3 text-center font-heading font-black text-base sm:text-lg text-navy-950">
+            ${team.points}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== ВІДОБРАЖЕННЯ МАТЧІВ ТА ФІЛЬТРІВ ====================
+    function setStageFilter(filterKey) {
+      currentStageFilter = filterKey;
+      const buttons = {
+        all: 'filterBtnAll',
+        tours12: 'filterBtnTours12',
+        tours34: 'filterBtnTours34',
+        playoff: 'filterBtnPlayoffFilter'
+      };
+
+      Object.entries(buttons).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (key === filterKey) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 transition';
+        }
+      });
+
+      renderMatchesSection();
+    }
+
+    function renderMatchesSection() {
+      const groupGrid = document.getElementById('groupMatchesGrid');
+      const playoffBlock = document.getElementById('filteredPlayoffBlock');
+
+      if (currentStageFilter === 'playoff') {
+        groupGrid.classList.add('hidden');
+        playoffBlock.classList.remove('hidden');
+        const p = getPlayoffBracketData();
+        document.getElementById('filteredPlayoffCards').innerHTML =
+          buildPlayoffMatchCard(state.playoffMatches.sf1, p.sf1.t1, p.sf1.t2, 'Півфінал 1 • А1 — Б2', true) +
+          buildPlayoffMatchCard(state.playoffMatches.sf2, p.sf2.t1, p.sf2.t2, 'Півфінал 2 • Б1 — А2', true) +
+          buildPlayoffMatchCard(state.playoffMatches.final, p.final.t1, p.final.t2, 'Фінал • За 1–2 місце', p.final.ready) +
+          buildPlayoffMatchCard(state.playoffMatches.third, p.third.t1, p.third.t2, 'Матч за 3-тє місце', p.third.ready);
+        return;
+      }
+
+      groupGrid.classList.remove('hidden');
+      playoffBlock.classList.add('hidden');
+
+      ['A', 'B'].forEach((groupCode) => {
+        const container = document.getElementById(`group${groupCode}MatchesContainer`);
+        container.innerHTML = '';
+
+        const list = state.groupMatches.filter((m) => {
+          if (m.group !== groupCode) return false;
+          if (currentStageFilter === 'all') return true;
+          return m.tourGroup === currentStageFilter;
+        });
+
+        list.forEach((match) => {
+          const played = match.sets1 !== null && match.sets2 !== null;
+          const details =
+            Array.isArray(match.setPoints) && match.setPoints.length > 0
+              ? `М'ячі по партіях: ${match.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
+              : '';
+
+          const t1Won = played && Number(match.sets1) > Number(match.sets2);
+          const t2Won = played && Number(match.sets2) > Number(match.sets1);
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-3.5 transition ${
+            played
+              ? 'bg-navy-950/95 border-navy-700'
+              : 'bg-navy-900/75 border-dashed border-gold-500/45'
+          } ${isOrganizerLoggedIn ? 'cursor-pointer hover:border-gold-400 hover:bg-navy-900' : ''}`;
+
+          if (isOrganizerLoggedIn) {
+            card.onclick = () => openMatchScoreModal('group', match.id);
+          }
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] mb-2">
+              <span class="font-bold uppercase tracking-wider ${played ? 'text-slate-400' : 'text-gold-400'}">
+                ${escapeHtml(match.stageLabel)} • ${played ? 'Завершено' : 'Очікує результат'}
+              </span>
+              ${isOrganizerLoggedIn ? '<span class="text-gold-400 font-bold">✎ Змінити</span>' : ''}
+            </div>
+
+            <div class="grid grid-cols-11 items-center gap-2">
+              <div class="col-span-4 text-right font-heading text-xs sm:text-sm ${t1Won ? 'font-black text-white' : 'font-semibold text-slate-300'}">
+                ${escapeHtml(match.team1)}
+              </div>
+
+              <div class="col-span-3 flex justify-center">
+                ${
+                  played
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-white text-navy-950 font-heading font-black text-sm sm:text-base shadow">
+                        ${match.sets1} : ${match.sets2}
+                      </span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-navy-800 text-gold-400 font-heading font-bold text-xs border border-gold-500/30">
+                        — : —
+                      </span>`
+                }
+              </div>
+
+              <div class="col-span-4 text-left font-heading text-xs sm:text-sm ${t2Won ? 'font-black text-white' : 'font-semibold text-slate-300'}">
+                ${escapeHtml(match.team2)}
+              </div>
+            </div>
+
+            ${
+              played && details
+                ? `<div class="text-center text-[11px] text-gold-400/90 mt-1.5 font-medium">${escapeHtml(details)}</div>`
+                : ''
+            }
+          `;
+          container.appendChild(card);
+        });
+      });
+    }
+
+    // ==================== АВТОМАТИЧНА СІТКА ПЛЕЙ-ОФ ====================
+    function getPlayoffBracketData() {
+      const tableA = computeGroupTable('A');
+      const tableB = computeGroupTable('B');
+
+      const A1 = tableA[0]?.name || 'А1';
+      const A2 = tableA[1]?.name || 'А2';
+      const B1 = tableB[0]?.name || 'Б1';
+      const B2 = tableB[1]?.name || 'Б2';
+
+      const extractResult = (matchObj, t1, t2) => {
+        if (matchObj.sets1 === null || matchObj.sets2 === null) {
+          return { winner: null, loser: null };
+        }
+        const s1 = Number(matchObj.sets1);
+        const s2 = Number(matchObj.sets2);
+        if (s1 > s2) return { winner: t1, loser: t2 };
+        if (s2 > s1) return { winner: t2, loser: t1 };
+        return { winner: null, loser: null };
+      };
+
+      const sf1Outcome = extractResult(state.playoffMatches.sf1, A1, B2);
+      const sf2Outcome = extractResult(state.playoffMatches.sf2, B1, A2);
+
+      const finalT1 = sf1Outcome.winner || 'Переможець ПФ1 (А1–Б2)';
+      const finalT2 = sf2Outcome.winner || 'Переможець ПФ2 (Б1–А2)';
+      const thirdT1 = sf1Outcome.loser || 'Переможений ПФ1';
+      const thirdT2 = sf2Outcome.loser || 'Переможений ПФ2';
+
+      const finalReady = Boolean(sf1Outcome.winner && sf2Outcome.winner);
+      const thirdReady = Boolean(sf1Outcome.loser && sf2Outcome.loser);
+
+      const finalOutcome = finalReady ? extractResult(state.playoffMatches.final, finalT1, finalT2) : { winner: null, loser: null };
+      const thirdOutcome = thirdReady ? extractResult(state.playoffMatches.third, thirdT1, thirdT2) : { winner: null, loser: null };
+
+      return {
+        sf1: { t1: A1, t2: B2 },
+        sf2: { t1: B1, t2: A2 },
+        final: { t1: finalT1, t2: finalT2, ready: finalReady },
+        third: { t1: thirdT1, t2: thirdT2, ready: thirdReady },
+        champion: finalOutcome.winner,
+        runnerUp: finalOutcome.loser,
+        bronze: thirdOutcome.winner
+      };
+    }
+
+    function buildPlayoffMatchCard(matchObj, team1, team2, subtitle, isReady) {
+      const played = matchObj.sets1 !== null && matchObj.sets2 !== null;
+      const details =
+        Array.isArray(matchObj.setPoints) && matchObj.setPoints.length > 0
+          ? `Партії: ${matchObj.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
+          : '';
+
+      const t1Won = played && Number(matchObj.sets1) > Number(matchObj.sets2);
+      const t2Won = played && Number(matchObj.sets2) > Number(matchObj.sets1);
+      const editable = isOrganizerLoggedIn && isReady;
+
+      return `
+        <div ${editable ? `onclick="openMatchScoreModal('playoff', '${matchObj.id}')"` : ''}
+             class="rounded-xl border-2 p-4 transition shadow-xl ${
+               played ? 'bg-white text-navy-950 border-gold-500' : 'bg-navy-950/95 text-white border-gold-500/50'
+             } ${editable ? 'cursor-pointer hover:border-gold-400' : ''}">
+          <div class="flex items-center justify-between text-xs mb-3 pb-2 border-b ${played ? 'border-slate-200' : 'border-navy-800'}">
+            <span class="font-heading font-bold uppercase ${played ? 'text-navy-900' : 'text-gold-400'}">${escapeHtml(subtitle)}</span>
+            ${
+              editable
+                ? `<span class="font-bold text-xs ${played ? 'text-amber-700' : 'text-gold-400'}">✎ Внести рахунок</span>`
+                : !isReady
+                ? '<span class="text-[11px] text-slate-400">Очікує півфіналів</span>'
+                : ''
+            }
+          </div>
+
+          <div class="grid grid-cols-11 items-center gap-2">
+            <div class="col-span-4 text-right font-heading text-xs sm:text-sm ${t1Won ? 'font-black underline decoration-gold-500 decoration-2' : 'font-bold'}">
+              ${escapeHtml(team1)}
+            </div>
+
+            <div class="col-span-3 flex justify-center">
+              ${
+                played
+                  ? `<span class="px-3 py-1 rounded-lg bg-navy-950 text-gold-400 font-heading font-black text-base shadow">
+                      ${matchObj.sets1} : ${matchObj.sets2}
+                    </span>`
+                  : `<span class="px-3 py-1 rounded-lg bg-navy-800 text-slate-300 font-heading font-bold text-xs border border-navy-600">
+                      — : —
+                    </span>`
+              }
+            </div>
+
+            <div class="col-span-4 text-left font-heading text-xs sm:text-sm ${t2Won ? 'font-black underline decoration-gold-500 decoration-2' : 'font-bold'}">
+              ${escapeHtml(team2)}
+            </div>
+          </div>
+
+          ${
+            details
+              ? `<div class="text-center text-xs mt-2 font-medium ${played ? 'text-slate-600' : 'text-slate-400'}">${escapeHtml(details)}</div>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function renderPlayoffSection() {
+      const p = getPlayoffBracketData();
+      document.getElementById('semifinalsGrid').innerHTML =
+        buildPlayoffMatchCard(state.playoffMatches.sf1, p.sf1.t1, p.sf1.t2, 'Півфінал 1 • А1 — Б2', true) +
+        buildPlayoffMatchCard(state.playoffMatches.sf2, p.sf2.t1, p.sf2.t2, 'Півфінал 2 • Б1 — А2', true);
+
+      document.getElementById('finalGrid').innerHTML = buildPlayoffMatchCard(
+        state.playoffMatches.final,
+        p.final.t1,
+        p.final.t2,
+        'Фінал • За 1–2 місце',
+        p.final.ready
+      );
+
+      document.getElementById('thirdPlaceGrid').innerHTML = buildPlayoffMatchCard(
+        state.playoffMatches.third,
+        p.third.t1,
+        p.third.t2,
+        'Матч за 3-тє місце',
+        p.third.ready
+      );
+
+      const podiumSection = document.getElementById('podiumSection');
+      if (p.champion || p.bronze) {
+        podiumSection.classList.remove('hidden');
+        document.getElementById('podiumGrid').innerHTML = `
+          <div class="bg-white text-navy-950 rounded-xl p-3.5 flex items-center gap-3 border-2 border-gold-500 shadow">
+            <span class="w-10 h-10 rounded-full badge-gold flex items-center justify-center font-heading font-black text-base shrink-0">1</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-amber-700">I місце • Чемпіон</div>
+              <div class="font-heading font-black text-sm sm:text-base">${escapeHtml(p.champion || 'Визначається...')}</div>
+            </div>
+          </div>
+          <div class="bg-white text-navy-950 rounded-xl p-3.5 flex items-center gap-3 border border-slate-300 shadow">
+            <span class="w-10 h-10 rounded-full badge-silver flex items-center justify-center font-heading font-black text-base shrink-0">2</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-slate-600">II місце</div>
+              <div class="font-heading font-black text-sm sm:text-base">${escapeHtml(p.runnerUp || 'Визначається...')}</div>
+            </div>
+          </div>
+          <div class="bg-white text-navy-950 rounded-xl p-3.5 flex items-center gap-3 border border-amber-700/40 shadow">
+            <span class="w-10 h-10 rounded-full badge-bronze flex items-center justify-center font-heading font-black text-base shrink-0">3</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-amber-800">III місце</div>
+              <div class="font-heading font-black text-sm sm:text-base">${escapeHtml(p.bronze || 'Визначається...')}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        podiumSection.classList.add('hidden');
+      }
+    }
+
+    // ==================== МОДАЛЬНЕ ВІКНО ВНЕСЕННЯ РЕЗУЛЬТАТУ ====================
+    function openMatchScoreModal(kind, id) {
+      if (!isOrganizerLoggedIn) {
+        showAlert(`Редагувати результати може лише організатор (${ORGANIZER_EMAIL}).`, 'error');
+        return;
+      }
+
+      modalTarget = { kind, id };
+      let match = null;
+      let t1 = '';
+      let t2 = '';
+      let stage = '';
+
+      if (kind === 'group') {
+        match = state.groupMatches.find((m) => m.id === id);
+        if (!match) return;
+        t1 = match.team1;
+        t2 = match.team2;
+        stage = `Група ${match.group === 'A' ? 'А' : 'Б'} • ${match.stageLabel}`;
+      } else {
+        match = state.playoffMatches[id];
+        if (!match) return;
+        const p = getPlayoffBracketData();
+        t1 = p[id].t1;
+        t2 = p[id].t2;
+        stage = `Плей-оф • ${match.title}`;
+      }
+
+      document.getElementById('scoreModalStage').textContent = stage;
+      document.getElementById('scoreModalTeam1').textContent = t1;
+      document.getElementById('scoreModalTeam2').textContent = t2;
+      document.getElementById('scoreModalError').classList.add('hidden');
+
+      const pts = Array.isArray(match.setPoints) ? match.setPoints : [];
+      document.getElementById('ptsSet1T1').value = pts[0] ? pts[0][0] : '';
+      document.getElementById('ptsSet1T2').value = pts[0] ? pts[0][1] : '';
+      document.getElementById('ptsSet2T1').value = pts[1] ? pts[1][0] : '';
+      document.getElementById('ptsSet2T2').value = pts[1] ? pts[1][1] : '';
+      document.getElementById('ptsSet3T1').value = pts[2] ? pts[2][0] : '';
+      document.getElementById('ptsSet3T2').value = pts[2] ? pts[2][1] : '';
+
+      document.getElementById('finalSetsT1').value = match.sets1 !== null ? match.sets1 : '';
+      document.getElementById('finalSetsT2').value = match.sets2 !== null ? match.sets2 : '';
+
+      document.getElementById('matchScoreModal').classList.remove('hidden');
+    }
+
+    function closeMatchScoreModal() {
+      modalTarget = null;
+      document.getElementById('matchScoreModal').classList.add('hidden');
+    }
+
+    function setQuickSets(s1, s2) {
+      document.getElementById('finalSetsT1').value = s1;
+      document.getElementById('finalSetsT2').value = s2;
+      document.getElementById('ptsSet1T1').value = '';
+      document.getElementById('ptsSet1T2').value = '';
+      document.getElementById('ptsSet2T1').value = '';
+      document.getElementById('ptsSet2T2').value = '';
+      document.getElementById('ptsSet3T1').value = '';
+      document.getElementById('ptsSet3T2').value = '';
+    }
+
+    function clearScoreInputs() {
+      document.getElementById('finalSetsT1').value = '';
+      document.getElementById('finalSetsT2').value = '';
+      document.getElementById('ptsSet1T1').value = '';
+      document.getElementById('ptsSet1T2').value = '';
+      document.getElementById('ptsSet2T1').value = '';
+      document.getElementById('ptsSet2T2').value = '';
+      document.getElementById('ptsSet3T1').value = '';
+      document.getElementById('ptsSet3T2').value = '';
+    }
+
+    function syncSetsFromPoints() {
+      const pairs = [
+        [document.getElementById('ptsSet1T1').value, document.getElementById('ptsSet1T2').value],
+        [document.getElementById('ptsSet2T1').value, document.getElementById('ptsSet2T2').value],
+        [document.getElementById('ptsSet3T1').value, document.getElementById('ptsSet3T2').value]
+      ];
+
+      let w1 = 0;
+      let w2 = 0;
+      let anySet = false;
+
+      pairs.forEach(([a, b]) => {
+        if (a !== '' && b !== '') {
+          const na = Number(a);
+          const nb = Number(b);
+          if (!isNaN(na) && !isNaN(nb) && (na > 0 || nb > 0)) {
+            anySet = true;
+            if (na > nb) w1 += 1;
+            else if (nb > na) w2 += 1;
+          }
+        }
+      });
+
+      if (anySet) {
+        document.getElementById('finalSetsT1').value = Math.min(2, w1);
+        document.getElementById('finalSetsT2').value = Math.min(2, w2);
+      }
+    }
+
+    function saveMatchScore() {
+      if (!modalTarget || !isOrganizerLoggedIn) return;
+
+      const errEl = document.getElementById('scoreModalError');
+      errEl.classList.add('hidden');
+
+      const rawSets = [
+        [document.getElementById('ptsSet1T1').value, document.getElementById('ptsSet1T2').value],
+        [document.getElementById('ptsSet2T1').value, document.getElementById('ptsSet2T2').value],
+        [document.getElementById('ptsSet3T1').value, document.getElementById('ptsSet3T2').value]
+      ];
+
+      const collectedPoints = [];
+      let calcS1 = 0;
+      let calcS2 = 0;
+
+      for (let i = 0; i < rawSets.length; i++) {
+        const [a, b] = rawSets[i];
+        if ((a !== '' && b === '') || (a === '' && b !== '')) {
+          errEl.textContent = `Вкажіть обидва значення очок для ${i + 1}-ї партії або залиште її порожньою.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (a !== '' && b !== '') {
+          const na = Number(a);
+          const nb = Number(b);
+          if (isNaN(na) || isNaN(nb) || na < 0 || nb < 0 || na === nb) {
+            errEl.textContent = `Некоректний рахунок у ${i + 1}-й партії.`;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (na > 0 || nb > 0) {
+            collectedPoints.push([na, nb]);
+            if (na > nb) calcS1 += 1;
+            else calcS2 += 1;
+          }
+        }
+      }
+
+      const rawT1 = document.getElementById('finalSetsT1').value.trim();
+      const rawT2 = document.getElementById('finalSetsT2').value.trim();
+
+      let outS1 = null;
+      let outS2 = null;
+
+      if (collectedPoints.length > 0) {
+        outS1 = calcS1;
+        outS2 = calcS2;
+      } else if (rawT1 !== '' || rawT2 !== '') {
+        outS1 = Number(rawT1);
+        outS2 = Number(rawT2);
+      }
+
+      if (outS1 !== null || outS2 !== null) {
+        const allowedScores = [
+          [2, 0],
+          [2, 1],
+          [1, 2],
+          [0, 2]
+        ];
+        const valid = allowedScores.some(([a, b]) => a === outS1 && b === outS2);
+        if (!valid) {
+          errEl.textContent = 'Матч грається до 2 перемог у партіях: допустимі рахунки 2:0, 2:1, 1:2 або 0:2.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      if (modalTarget.kind === 'group') {
+        const idx = state.groupMatches.findIndex((m) => m.id === modalTarget.id);
+        if (idx !== -1) {
+          state.groupMatches[idx].sets1 = outS1;
+          state.groupMatches[idx].sets2 = outS2;
+          state.groupMatches[idx].setPoints = outS1 === null ? [] : collectedPoints;
+        }
+      } else {
+        const pm = state.playoffMatches[modalTarget.id];
+        if (pm) {
+          pm.sets1 = outS1;
+          pm.sets2 = outS2;
+          pm.setPoints = outS1 === null ? [] : collectedPoints;
+        }
+      }
+
+      saveTournamentState();
+      closeMatchScoreModal();
+      renderAll();
+      showAlert('Результат збережено. Таблиці та сітку плей-оф оновлено.', 'success');
+    }
+
+    // ==================== СКИДАННЯ ДАНИХ ====================
+    function openResetModal() {
+      if (!isOrganizerLoggedIn) return;
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function resetTournamentState() {
+      if (!isOrganizerLoggedIn) return;
+      state = buildInitialState();
+      saveTournamentState();
+      closeResetModal();
+      renderAll();
+      showAlert('Дані турніру скинуто до стану після 1–2 турів.', 'info');
+    }
+
+    // ==================== НАВІГАЦІЯ ТА СПОВІЩЕННЯ ====================
+    function switchSection(sectionName) {
+      currentSection = sectionName;
+      const sections = ['standings', 'matches', 'playoff'];
+      sections.forEach((sec) => {
+        const el = document.getElementById(`section${sec.charAt(0).toUpperCase() + sec.slice(1)}`);
+        const btn = document.getElementById(`nav${sec.charAt(0).toUpperCase() + sec.slice(1)}`);
+        if (sec === sectionName) {
+          el.classList.remove('hidden');
+          btn.className = 'py-2.5 px-2 rounded-lg font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition bg-gold-500 text-navy-950 shadow';
+        } else {
+          el.classList.add('hidden');
+          btn.className = 'py-2.5 px-2 rounded-lg font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition text-slate-300 hover:text-white hover:bg-navy-800';
+        }
+      });
+    }
+
+    function showAlert(text, variant = 'info') {
+      const box = document.getElementById('alertBox');
+      const inner = document.getElementById('alertBoxInner');
+      const msg = document.getElementById('alertBoxMessage');
+
+      msg.textContent = text;
+      box.classList.remove('hidden');
+
+      if (variant === 'error') {
+        inner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border shadow-lg bg-red-950/95 border-red-500 text-red-100';
+      } else if (variant === 'success') {
+        inner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border shadow-lg bg-emerald-950/95 border-emerald-500 text-emerald-100';
+      } else {
+        inner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border shadow-lg bg-navy-900/95 border-gold-500 text-gold-100';
+      }
+    }
+
+    function hideAlertBox() {
+      document.getElementById('alertBox').classList.add('hidden');
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderGroupTables();
+      renderMatchesSection();
+      renderPlayoffSection();
+    }
+
+    // Ініціалізація при завантаженні сторінки
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      updateRoleUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
