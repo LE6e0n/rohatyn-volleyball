@@ -1297,7 +1297,7 @@
           const played = match.sets1 !== null && match.sets2 !== null;
           const details =
             Array.isArray(match.setPoints) && match.setPoints.length > 0
-              ? `М'ячі по партіях: ${match.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
+              ? `Рахунок партій: ${match.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
               : '';
 
           const t1Won = played && Number(match.sets1) > Number(match.sets2);
