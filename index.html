@@ -497,7 +497,8 @@
 
   <!-- ФУТЕР -->
   <footer class="relative z-10 border-t border-navy-800 bg-navy-950/90 py-4 text-center text-xs sm:text-sm text-slate-300 space-y-1">
-    <div>Організаційний комітет • Рогатинська ДЮСШ</div>  <div>Сторінка має інформаційний характер і не є офіційним джерелом інформації</div>
+    <div>Організаційний комітет • Рогатинська ДЮСШ</div>
+    <div>Сторінка має інформаційний характер і не є офіційним джерелом інформації</div>
     <div class="text-[11px] text-slate-400">© 2026 Block-Out Team</div>
   </footer>
 
@@ -538,7 +539,7 @@
       <div class="flex items-center justify-between border-b border-navy-700 pb-3 mb-4">
         <div>
           <span id="scoreModalStage" class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block"></span>
-          <h3 class="font-heading font-extrabold text-lg">Результат матчу</h3>
+          <h3 class="font-heading font-extrabold text-lg">Результат та розклад матчу</h3>
         </div>
         <button type="button" onclick="closeMatchScoreModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
@@ -548,6 +549,34 @@
         <div id="scoreModalTeam1" class="col-span-5 font-heading font-bold text-sm text-white break-words"></div>
         <div class="col-span-1 font-black text-gold-400 text-xs">VS</div>
         <div id="scoreModalTeam2" class="col-span-5 font-heading font-bold text-sm text-white break-words"></div>
+      </div>
+
+      <!-- Дата та час матчу -->
+      <div id="scheduleInputGroup" class="mb-4 bg-navy-950/90 border border-navy-700 rounded-xl p-3">
+        <div class="flex items-center justify-between mb-2">
+          <label for="matchDateInput" class="text-xs font-semibold text-slate-300 uppercase">
+            Дата і час гри:
+          </label>
+          <button
+            type="button"
+            onclick="clearScheduleInputs()"
+            class="text-[11px] font-semibold text-gold-400 hover:text-gold-300 underline"
+          >
+            Очистити дату/час
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input
+            type="date"
+            id="matchDateInput"
+            class="bg-navy-800 border border-navy-600 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium text-white focus:border-gold-500 focus:outline-none"
+          />
+          <input
+            type="time"
+            id="matchTimeInput"
+            class="bg-navy-800 border border-navy-600 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium text-white focus:border-gold-500 focus:outline-none"
+          />
+        </div>
       </div>
 
       <!-- Швидкі варіанти рахунку за партіями -->
@@ -686,40 +715,81 @@
       return {
         groupMatches: [
           // --- Група А: 1–2 тури ---
-          { id: 'A1', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Захід-Агро МХП', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
-          { id: 'A2', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Захід-Агро МХП', sets1: 0, sets2: 2, setPoints: [] },
-          { id: 'A3', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Гімназія', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
-          { id: 'A4', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Ліцей №1', team2: 'Гімназія', sets1: 1, sets2: 2, setPoints: [] },
-          { id: 'A5', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Блок-Аут', team2: 'Ліцей №1', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'A1', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Захід-Агро МХП', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
+          { id: 'A2', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Блок-Аут', team2: 'Захід-Агро МХП', sets1: 0, sets2: 2, setPoints: [] },
+          { id: 'A3', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Гімназія', team2: 'ДЮСШ', sets1: 2, sets2: 1, setPoints: [] },
+          { id: 'A4', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Ліцей №1', team2: 'Гімназія', sets1: 1, sets2: 2, setPoints: [] },
+          { id: 'A5', group: 'A', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Блок-Аут', team2: 'Ліцей №1', sets1: 2, sets2: 0, setPoints: [] },
 
           // --- Група А: 3–4 тури ---
-          { id: 'A6', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Гімназія', sets1: null, sets2: null, setPoints: [] },
-          { id: 'A7', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Захід-Агро МХП', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
-          { id: 'A8', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Гімназія', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
-          { id: 'A9', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
-          { id: 'A10', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'ДЮСШ', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A6', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Захід-Агро МХП', team2: 'Гімназія', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A7', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Захід-Агро МХП', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A8', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Гімназія', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A9', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'ДЮСШ', team2: 'Блок-Аут', sets1: null, sets2: null, setPoints: [] },
+          { id: 'A10', group: 'A', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'ДЮСШ', team2: 'Ліцей №1', sets1: null, sets2: null, setPoints: [] },
 
           // --- Група Б: 1–2 тури ---
-          { id: 'B1', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
-          { id: 'B2', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'Васючин', team2: 'Долиняни', sets1: 2, sets2: 0, setPoints: [] },
-          { id: 'B3', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
-          { id: 'B4', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: "Здоров'я", team2: 'ВІОЛАН', sets1: 2, sets2: 0, setPoints: [] },
-          { id: 'B5', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', team1: 'ВІОЛАН', team2: 'Долиняни', sets1: 0, sets2: 2, setPoints: [] },
+          { id: 'B1', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Васючин', team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B2', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'Васючин', team2: 'Долиняни', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B3', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: "Здоров'я", team2: 'Візит', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B4', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: "Здоров'я", team2: 'ВІОЛАН', sets1: 2, sets2: 0, setPoints: [] },
+          { id: 'B5', group: 'B', tourGroup: 'tours12', stageLabel: '1–2 тури', schedule: '', team1: 'ВІОЛАН', team2: 'Долиняни', sets1: 0, sets2: 2, setPoints: [] },
 
           // --- Група Б: 3–4 тури ---
-          { id: 'B6', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
-          { id: 'B7', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Васючин', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] },
-          { id: 'B8', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Долиняни', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
-          { id: 'B9', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Долиняни', team2: 'Візит', sets1: null, sets2: null, setPoints: [] },
-          { id: 'B10', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', team1: 'Візит', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] }
+          { id: 'B6', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Васючин', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
+          { id: 'B7', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Васючин', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] },
+          { id: 'B8', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Долиняни', team2: "Здоров'я", sets1: null, sets2: null, setPoints: [] },
+          { id: 'B9', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Долиняни', team2: 'Візит', sets1: null, sets2: null, setPoints: [] },
+          { id: 'B10', group: 'B', tourGroup: 'tours34', stageLabel: '3–4 тури', schedule: '', team1: 'Візит', team2: 'ВІОЛАН', sets1: null, sets2: null, setPoints: [] }
         ],
         playoffMatches: {
-          sf1: { id: 'sf1', title: 'Півфінал 1 (А1 — Б2)', sets1: null, sets2: null, setPoints: [] },
-          sf2: { id: 'sf2', title: 'Півфінал 2 (Б1 — А2)', sets1: null, sets2: null, setPoints: [] },
-          final: { id: 'final', title: 'Фінал (за 1–2 місце)', sets1: null, sets2: null, setPoints: [] },
-          third: { id: 'third', title: 'Матч за 3-тє місце', sets1: null, sets2: null, setPoints: [] }
+          sf1: { id: 'sf1', title: 'Півфінал 1 (А1 — Б2)', schedule: '', sets1: null, sets2: null, setPoints: [] },
+          sf2: { id: 'sf2', title: 'Півфінал 2 (Б1 — А2)', schedule: '', sets1: null, sets2: null, setPoints: [] },
+          final: { id: 'final', title: 'Фінал (за 1–2 місце)', schedule: '', sets1: null, sets2: null, setPoints: [] },
+          third: { id: 'third', title: 'Матч за 3-тє місце', schedule: '', sets1: null, sets2: null, setPoints: [] }
         }
       };
+    }
+
+    // Форматування дати й часу (ISO-подібний рядок YYYY-MM-DDTHH:MM або лише дата YYYY-MM-DD)
+    function formatScheduleDisplay(scheduleStr) {
+      if (!scheduleStr || typeof scheduleStr !== 'string') return '';
+      const trimmed = scheduleStr.trim();
+      if (!trimmed) return '';
+
+      const parts = trimmed.split('T');
+      const datePart = parts[0] || '';
+      const timePart = (parts[1] || '').slice(0, 5);
+
+      const dateMatch = datePart.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const formattedDate = dateMatch ? `${dateMatch[3]}.${dateMatch[2]}.${dateMatch[1]}` : datePart;
+
+      if (formattedDate && timePart) {
+        return `${formattedDate} • ${timePart}`;
+      }
+      return formattedDate || timePart;
+    }
+
+    function splitScheduleForInputs(scheduleStr) {
+      if (!scheduleStr || typeof scheduleStr !== 'string') {
+        return { date: '', time: '' };
+      }
+      const trimmed = scheduleStr.trim();
+      if (!trimmed) return { date: '', time: '' };
+      const [datePart = '', timePart = ''] = trimmed.split('T');
+      return {
+        date: /^\d{4}-\d{2}-\d{2}$/.test(datePart) ? datePart : '',
+        time: /^\d{2}:\d{2}/.test(timePart) ? timePart.slice(0, 5) : ''
+      };
+    }
+
+    function combineScheduleFromInputs(dateVal, timeVal) {
+      const d = (dateVal || '').trim();
+      const t = (timeVal || '').trim();
+      if (!d && !t) return '';
+      if (d && t) return `${d}T${t.slice(0, 5)}`;
+      if (d) return d;
+      return `T${t.slice(0, 5)}`;
     }
 
     // Нормалізація рахунків партій у масив об'єктів { t1, t2 } для сумісності з Firestore
@@ -756,6 +826,7 @@
         tourGroup: m.tourGroup ? String(m.tourGroup) : undefined,
         stageLabel: m.stageLabel ? String(m.stageLabel) : undefined,
         title: m.title ? String(m.title) : undefined,
+        schedule: m.schedule ? String(m.schedule) : '',
         team1: m.team1 ? String(m.team1) : undefined,
         team2: m.team2 ? String(m.team2) : undefined,
         sets1: m.sets1 === null || m.sets1 === undefined || m.sets1 === '' ? null : Number(m.sets1),
@@ -795,6 +866,7 @@
       const mapMatch = (m, fallback) => ({
         ...fallback,
         ...m,
+        schedule: typeof m.schedule === 'string' ? m.schedule : (fallback.schedule || ''),
         sets1: m.sets1 === null || m.sets1 === undefined || m.sets1 === '' ? null : Number(m.sets1),
         sets2: m.sets2 === null || m.sets2 === undefined || m.sets2 === '' ? null : Number(m.sets2),
         setPoints: parseSetPointsFromStorage(m.setPoints)
@@ -950,7 +1022,7 @@
         resetBtn.classList.remove('hidden');
         importBtn.classList.remove('hidden');
         if (hint) {
-          hint.innerHTML = `<span class="text-gold-400 font-semibold">✎ Натисніть на будь-який матч, щоб ввести або змінити результат</span>`;
+          hint.innerHTML = `<span class="text-gold-400 font-semibold">✎ Натисніть на матч, щоб задати дату/час або змінити результат</span>`;
         }
       } else {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0';
@@ -1295,6 +1367,7 @@
 
         list.forEach((match) => {
           const played = match.sets1 !== null && match.sets2 !== null;
+          const scheduleText = formatScheduleDisplay(match.schedule);
           const details =
             Array.isArray(match.setPoints) && match.setPoints.length > 0
               ? `Рахунок партій: ${match.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
@@ -1315,11 +1388,21 @@
           }
 
           card.innerHTML = `
-            <div class="flex items-center justify-between text-[11px] mb-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
               <span class="font-bold uppercase tracking-wider ${played ? 'text-slate-400' : 'text-gold-400'}">
                 ${escapeHtml(match.stageLabel)} • ${played ? 'Завершено' : 'Очікує результат'}
               </span>
-              ${isOrganizerLoggedIn ? '<span class="text-gold-400 font-bold">✎ Змінити</span>' : ''}
+              ${isOrganizerLoggedIn ? '<span class="text-gold-400 font-bold shrink-0">✎ Змінити</span>' : ''}
+            </div>
+
+            <div class="flex items-center gap-1.5 text-xs mb-2.5 ${scheduleText ? 'text-gold-300 font-medium' : 'text-slate-400 italic'}">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>${escapeHtml(scheduleText || 'Дата і час не вказані')}</span>
             </div>
 
             <div class="grid grid-cols-11 items-center gap-2">
@@ -1403,6 +1486,7 @@
 
     function buildPlayoffMatchCard(matchObj, team1, team2, subtitle, isReady) {
       const played = matchObj.sets1 !== null && matchObj.sets2 !== null;
+      const scheduleText = formatScheduleDisplay(matchObj.schedule);
       const details =
         Array.isArray(matchObj.setPoints) && matchObj.setPoints.length > 0
           ? `Партії: ${matchObj.setPoints.map((s) => `${s[0]}:${s[1]}`).join(', ')}`
@@ -1417,16 +1501,22 @@
              class="rounded-xl border-2 p-4 transition shadow-xl ${
                played ? 'bg-white text-navy-950 border-gold-500' : 'bg-navy-950/95 text-white border-gold-500/50'
              } ${editable ? 'cursor-pointer hover:border-gold-400' : ''}">
-          <div class="flex items-center justify-between text-xs mb-3 pb-2 border-b ${played ? 'border-slate-200' : 'border-navy-800'}">
+          <div class="flex items-center justify-between text-xs mb-2 pb-2 border-b ${played ? 'border-slate-200' : 'border-navy-800'}">
             <span class="font-heading font-bold uppercase ${played ? 'text-navy-900' : 'text-gold-400'}">${escapeHtml(subtitle)}</span>
             ${
               editable
-                ? `<span class="font-bold text-xs ${played ? 'text-amber-700' : 'text-gold-400'}">✎ Внести рахунок</span>`
+                ? `<span class="font-bold text-xs ${played ? 'text-amber-700' : 'text-gold-400'}">✎ Змінити</span>`
                 : !isReady
                 ? '<span class="text-[11px] text-slate-400">Очікує півфіналів</span>'
                 : ''
             }
           </div>
+
+          ${
+            scheduleText
+              ? `<div class="text-center text-xs mb-2 font-medium ${played ? 'text-slate-600' : 'text-gold-300'}">${escapeHtml(scheduleText)}</div>`
+              : ''
+          }
 
           <div class="grid grid-cols-11 items-center gap-2">
             <div class="col-span-4 text-right font-heading text-xs sm:text-sm ${t1Won ? 'font-black underline decoration-gold-500 decoration-2' : 'font-bold'}">
@@ -1545,6 +1635,10 @@
       document.getElementById('scoreModalTeam2').textContent = t2;
       document.getElementById('scoreModalError').classList.add('hidden');
 
+      const schedParts = splitScheduleForInputs(match.schedule);
+      document.getElementById('matchDateInput').value = schedParts.date;
+      document.getElementById('matchTimeInput').value = schedParts.time;
+
       const pts = Array.isArray(match.setPoints) ? match.setPoints : [];
       document.getElementById('ptsSet1T1').value = pts[0] ? pts[0][0] : '';
       document.getElementById('ptsSet1T2').value = pts[0] ? pts[0][1] : '';
@@ -1562,6 +1656,11 @@
     function closeMatchScoreModal() {
       modalTarget = null;
       document.getElementById('matchScoreModal').classList.add('hidden');
+    }
+
+    function clearScheduleInputs() {
+      document.getElementById('matchDateInput').value = '';
+      document.getElementById('matchTimeInput').value = '';
     }
 
     function setQuickSets(s1, s2) {
@@ -1621,6 +1720,11 @@
       const errEl = document.getElementById('scoreModalError');
       const saveBtn = document.getElementById('saveMatchScoreBtn');
       errEl.classList.add('hidden');
+
+      const nextSchedule = combineScheduleFromInputs(
+        document.getElementById('matchDateInput').value,
+        document.getElementById('matchTimeInput').value
+      );
 
       const rawSets = [
         [document.getElementById('ptsSet1T1').value, document.getElementById('ptsSet1T2').value],
@@ -1688,6 +1792,7 @@
       if (modalTarget.kind === 'group') {
         const idx = nextState.groupMatches.findIndex((m) => m.id === modalTarget.id);
         if (idx !== -1) {
+          nextState.groupMatches[idx].schedule = nextSchedule;
           nextState.groupMatches[idx].sets1 = outS1;
           nextState.groupMatches[idx].sets2 = outS2;
           nextState.groupMatches[idx].setPoints = outS1 === null ? [] : collectedPoints;
@@ -1695,6 +1800,7 @@
       } else {
         const pm = nextState.playoffMatches[modalTarget.id];
         if (pm) {
+          pm.schedule = nextSchedule;
           pm.sets1 = outS1;
           pm.sets2 = outS2;
           pm.setPoints = outS1 === null ? [] : collectedPoints;
@@ -1722,7 +1828,7 @@
 
       closeMatchScoreModal();
       renderAll();
-      showAlert('Результат збережено в хмарі. Таблиці та сітку плей-оф оновлено для всіх відвідувачів.', 'success');
+      showAlert('Дані матчу збережено в хмарі. Таблиці та сітку плей-оф оновлено для всіх відвідувачів.', 'success');
     }
 
     // ==================== СКИДАННЯ ДАНИХ ====================
@@ -1819,6 +1925,7 @@
       setStageFilter,
       openMatchScoreModal,
       closeMatchScoreModal,
+      clearScheduleInputs,
       setQuickSets,
       clearScoreInputs,
       syncSetsFromPoints,
